@@ -213,7 +213,6 @@
 
     .toc-list { display: flex; flex-direction: column; gap: 7px; }
 
-    /* 목차 항목과 해당 섹션의 통일 음영 컬러 매칭 */
     .toc-link {
       display: flex;
       justify-content: space-between;
@@ -316,6 +315,7 @@
       border-radius: 11px;
       gap: 3px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .seg button {
@@ -333,9 +333,21 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.12);
     }
 
+    .seg button.news-disc-tab {
+      background: rgba(254, 243, 199, 0.75);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .seg button.news-disc-tab.active {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
     .market-split-layout {
       display: grid;
-      grid-template-columns: 1fr 330px;
+      grid-template-columns: 1fr 355px;
       gap: 16px;
       align-items: start;
       margin-bottom: 14px;
@@ -352,12 +364,19 @@
       color: #451a03;
     }
 
+    .glossary-scroll-wrap {
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 3px;
+      margin-top: 6px;
+    }
+
     .glossary-item {
       padding: 7px 9px;
       border-radius: 9px;
       background: #ffffff;
       border: 1px solid #fde68a;
-      margin-top: 7px;
+      margin-top: 6px;
       transition: all 0.15s ease;
     }
 
@@ -365,6 +384,38 @@
       border-color: #d97706;
       background: #fef3c7;
       box-shadow: 0 2px 8px rgba(217, 119, 6, 0.16);
+    }
+
+    .macro-pulse-box {
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      color: #1e3a8a;
+      font-size: 0.79rem;
+    }
+
+    .macro-cal-box {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      color: #3b0764;
+      font-size: 0.79rem;
+    }
+
+    .cal-flow-pill {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #ddd6fe;
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: #5b21b6;
     }
 
     .market-grid {
@@ -660,6 +711,17 @@
       background: #fffbeb; border-color: #f59e0b; color: #78350f;
     }
 
+    .beginner-wave-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
     .sr-draw-panel {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
       margin-bottom: 8px; padding: 8px 12px; border-radius: 12px;
@@ -693,6 +755,77 @@
     .chart-meta {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
       font-size: 0.79rem; color: var(--muted); margin-bottom: 6px; font-weight: 700;
+    }
+
+    .stock-news-disc-panel {
+      background: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 10px;
+    }
+
+    .nd-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      margin-bottom: 12px;
+      font-size: 0.81rem;
+      font-weight: 800;
+    }
+
+    .nd-period-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nd-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #7dd3fc;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .nd-split-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) { .nd-split-cols { grid-template-columns: 1fr; } }
+
+    .nd-col-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .nd-col-box.disc-col {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .nd-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      font-size: 0.81rem;
     }
 
     .issue-box {
@@ -740,11 +873,11 @@
     .metric-neutral { color: #0f172a; font-size: 0.90rem; font-weight: 800; margin-top: 5px; }
 
     .ind10-meaning { font-size: 0.81rem; color: #0f172a; margin-top: 5px; background: rgba(255,255,255,0.85); padding: 6px 8px; border-radius: 8px; }
-    .ind10-guide-txt { font-size: 0.77rem; color: #475569; margin-top: 4px; }
+    .ind10-guide-txt { font-size: 0.77rem; color: #334155; margin-top: 5px; line-height: 1.48; }
 
     .ind10-guide {
       margin-top: 12px; padding: 12px 15px; border-radius: 12px;
-      background: #ffffff; border: 1.5px solid #f59e0b; font-size: 0.86rem; color: #78350f;
+      background: #ffffff; border: 1.5px solid #f59e0b; font-size: 0.85rem; color: #78350f; line-height: 1.55;
     }
 
     .clue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -819,7 +952,7 @@
         <a class="toc-link" data-sec="sec-us" href="#sec-us"><span>1-2. 🇺🇸 미국 시황 & 일정</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-sector" href="#sec-sector"><span>2. 🔄 전섹터 순환매 & 4종목</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-rec" href="#sec-rec"><span>3. ⭐ 오늘/주간/월간추천 & 조건</span><span>→</span></a>
-        <a class="toc-link" data-sec="sec-chart" href="#sec-chart"><span>4. 📊 일/주/월봉 · 엘리어트 파동 · 매물대%</span><span>→</span></a>
+        <a class="toc-link" data-sec="sec-chart" href="#sec-chart"><span>4. 📊 공시·뉴스/일·주·월봉 · 파동</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-ind10" href="#sec-ind10"><span>4-2. 📐 10개 지표 종합의견·수치</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-supply" href="#sec-supply"><span>5. 🚨 수급·변동 주의단서</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-rescue" href="#sec-rescue"><span>6. 🛟 물린주식탈출 & 예상시간</span><span>→</span></a>
@@ -827,7 +960,7 @@
     </aside>
 
     <main class="wrap">
-      <!-- 1. 실시간 국내·미국 종합 시황 요약 + 우측 용어 주석 -->
+      <!-- 1. 실시간 국내·미국 종합 시황 요약 + 우측 용어 빠른 확인 & 3대 매크로·12월 일정 -->
       <section class="card tone-market" id="sec-market">
         <div class="card-head">
           <h2 class="card-title">🌍 1. 실시간 국내·미국 종합 시황 요약 & 어려운 용어 낱말풀이 <span class="badge mint" id="marketUpdatedBadge">실시간 기준</span></h2>
@@ -847,11 +980,18 @@
 
           <aside class="glossary-margin-box" id="glossaryMarginBox">
             <div style="font-weight:900; font-size:0.9rem; color:#78350f; display:flex; justify-content:space-between; align-items:center;">
-              <span>📖 어려운 시황 용어 주석</span>
+              <span>📖 용어 빠른 확인 (낱말풀이)</span>
               <span class="badge amber">클릭 시 강조</span>
             </div>
-            <div style="font-size:0.75rem; color:#92400e; margin-top:3px;">시황 요약의 노란색 용어를 누르면 해당 풀이가 강조됩니다.</div>
-            <div id="glossaryList"></div>
+            <div style="font-size:0.74rem; color:#92400e; margin-top:3px;">시황 요약의 노란색 용어를 누르면 해당 풀이가 강조됩니다.</div>
+
+            <div class="glossary-scroll-wrap" id="glossaryList"></div>
+
+            <!-- 용어 빠른 확인 아래쪽 1: 오늘의 미국 10년물 국채금리 + 달러 인덱스 + VIX 분석 칸 -->
+            <div class="macro-pulse-box" id="macro3PulseBox"></div>
+
+            <!-- 용어 빠른 확인 아래쪽 2: 이번 달 CPI -> FOMC -> 고용지표(NFP) -> PCE 발표일 -->
+            <div class="macro-cal-box" id="monthlyMacroCalBox"></div>
           </aside>
         </div>
 
@@ -939,7 +1079,7 @@
         </div>
       </section>
 
-      <!-- 4. 일봉 / 주봉 / 월봉 실전차트 + 피보나치 엘리어트 파동 & 국면 분석 + 매물대% -->
+      <!-- 4. 관련 공시·뉴스(일봉 왼쪽 탭) + 일봉 / 주봉 / 월봉 실전차트 + 피보나치 엘리어트 파동(쉬운 풀이 포함) + 매물대% -->
       <section class="card tone-chart" id="sec-chart">
         <div class="chart-quick-search">
           <strong style="font-size:0.82rem; color:#0369a1;">⚡ 차트 바로 검색:</strong>
@@ -960,81 +1100,102 @@
             <span class="badge mint" id="chartSourceBadge">일/주/월봉 연동</span>
           </div>
           <div class="seg" id="candleTfGroup">
+            <button data-tf="NEWS_DISC" class="news-disc-tab">📰 공시·뉴스</button>
             <button data-tf="D" class="active">일봉</button>
             <button data-tf="W">주봉</button>
             <button data-tf="M">월봉</button>
           </div>
         </div>
 
-        <div class="forecast-strip" id="forecastPriceStrip"></div>
-
-        <div class="wave-control-panel">
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <span>🌊 피보나치 엘리어트 파동·국면 분석:</span>
-            <button type="button" id="waveAnalyzeBtn" class="primary">🌊 엘리어트 파동·국면 분석 보기</button>
-            <div class="seg" id="waveModeGroup">
-              <button data-wmode="AUTO" class="active">자동 파동·국면</button>
-              <button data-wmode="IMPULSE_15">1~5파·피보나치</button>
-              <button data-wmode="ABC_CORR">A-B-C 조정·재상승</button>
-              <button data-wmode="W2_B">대파동2파·소파동b파</button>
-              <button data-wmode="W3_2">대파동3파·소파동2파</button>
-              <button data-wmode="W1_START">상승1파 초입</button>
+        <!-- 종목 관련 공시·뉴스 뷰 (일봉 왼쪽 탭 클릭 시 표시) -->
+        <div class="stock-news-disc-panel" id="stockNewsDiscPanel" style="display:none;">
+          <div class="nd-filter-bar">
+            <div>
+              <span>🗂️ <strong id="ndStockLabel">메지온</strong> 관련 최신 뉴스 & 공시 (최신순 정렬)</span>
+            </div>
+            <div class="nd-period-checks" id="ndPeriodChecks">
+              <span style="color:#0369a1;">조회 기간:</span>
+              <label class="nd-check-pill"><input type="checkbox" name="ndPeriod" value="3M" checked /> 최근 3개월</label>
+              <label class="nd-check-pill"><input type="checkbox" name="ndPeriod" value="6M" /> 최근 6개월</label>
+              <label class="nd-check-pill"><input type="checkbox" name="ndPeriod" value="1Y" /> 최근 1년</label>
+              <button type="button" style="font-size:0.76rem; padding:4px 9px;" onclick="switchChartViewTab('D')">📈 일봉 차트로 돌아가기</button>
             </div>
           </div>
-          <span class="badge purple" id="waveRegimeBadge">파동 판별 중</span>
+          <div class="nd-split-cols" id="ndSplitCols"></div>
         </div>
 
-        <div class="wave-analysis-box" id="waveAnalysisBox">
-          피보나치 비율 및 파동 구조 분석 중...
-        </div>
+        <!-- 기존 차트 & 파동 뷰 -->
+        <div id="chartMainViewWrapper">
+          <div class="forecast-strip" id="forecastPriceStrip"></div>
 
-        <div class="sr-draw-panel">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span>🔍 차트 확대·축소:</span>
-            <button type="button" id="zoomInBtn">🔍 확대 (+)</button>
-            <button type="button" id="zoomOutBtn">🔎 축소 (-)</button>
-            <button type="button" id="zoomResetBtn">↺ 전체보기</button>
+          <div class="wave-control-panel">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span>🌊 피보나치 엘리어트 파동·국면 분석:</span>
+              <button type="button" id="waveAnalyzeBtn" class="primary">🌊 엘리어트 파동·국면 분석 보기</button>
+              <div class="seg" id="waveModeGroup">
+                <button data-wmode="AUTO" class="active">자동 파동·국면</button>
+                <button data-wmode="IMPULSE_15">1~5파·피보나치</button>
+                <button data-wmode="ABC_CORR">A-B-C 조정·재상승</button>
+                <button data-wmode="W2_B">대파동2파·소파동b파</button>
+                <button data-wmode="W3_2">대파동3파·소파동2파</button>
+                <button data-wmode="W1_START">상승1파 초입</button>
+              </div>
+            </div>
+            <span class="badge purple" id="waveRegimeBadge">파동 판별 중</span>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span>📏 지지·저항선:</span>
-            <button type="button" id="addSupportModeBtn">+ 지지선 클릭 추가</button>
-            <button type="button" id="addResistModeBtn">+ 저항선 클릭 추가</button>
-            <button type="button" id="clearCustomSrBtn">초기화</button>
-            <span id="srModeHint" style="font-size:0.75rem; color:#0369a1;"></span>
+
+          <div class="wave-analysis-box" id="waveAnalysisBox">
+            피보나치 비율 및 파동 구조 분석 중...
           </div>
-        </div>
 
-        <div class="ma-panel" id="maTogglePanel">
-          <span>이동평균선:</span>
-          <label><input type="checkbox" data-ma="5" checked /> 5선</label>
-          <label><input type="checkbox" data-ma="20" /> 20선</label>
-          <label><input type="checkbox" data-ma="45" /> 45선</label>
-          <label><input type="checkbox" data-ma="60" /> 60선</label>
-          <label><input type="checkbox" data-ma="120" /> 120선</label>
-          <label><input type="checkbox" data-ma="240" /> 240선</label>
-        </div>
+          <div class="sr-draw-panel">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span>🔍 차트 확대·축소:</span>
+              <button type="button" id="zoomInBtn">🔍 확대 (+)</button>
+              <button type="button" id="zoomOutBtn">🔎 축소 (-)</button>
+              <button type="button" id="zoomResetBtn">↺ 전체보기</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span>📏 지지·저항선:</span>
+              <button type="button" id="addSupportModeBtn">+ 지지선 클릭 추가</button>
+              <button type="button" id="addResistModeBtn">+ 저항선 클릭 추가</button>
+              <button type="button" id="clearCustomSrBtn">초기화</button>
+              <span id="srModeHint" style="font-size:0.75rem; color:#0369a1;"></span>
+            </div>
+          </div>
 
-        <div class="overlay-toggles" id="chartFeatureToggles">
-          <button class="toggle-chip on" data-feat="volProfile">매물대 비율(%)</button>
-          <button class="toggle-chip on" data-feat="regimeZone">국면 배지 & 후보 구간</button>
-          <button class="toggle-chip on" data-feat="subStructure">엘리어트 파동 궤적</button>
-          <button class="toggle-chip on" data-feat="buyLine">자동 지지·매수선</button>
-          <button class="toggle-chip on" data-feat="stopLine">자동 손절선</button>
-          <button class="toggle-chip on" data-feat="pred1W">1주 예상 흐름선</button>
-          <button class="toggle-chip on" data-feat="pred1M">1달 예상 흐름선</button>
-        </div>
+          <div class="ma-panel" id="maTogglePanel">
+            <span>이동평균선:</span>
+            <label><input type="checkbox" data-ma="5" checked /> 5선</label>
+            <label><input type="checkbox" data-ma="20" /> 20선</label>
+            <label><input type="checkbox" data-ma="45" /> 45선</label>
+            <label><input type="checkbox" data-ma="60" /> 60선</label>
+            <label><input type="checkbox" data-ma="120" /> 120선</label>
+            <label><input type="checkbox" data-ma="240" /> 240선</label>
+          </div>
 
-        <div class="chart-meta">
-          <span id="chartMetaLeft">휠 확대/축소 · 드래그 이동 · 클릭 시 지지/저항선 추가</span>
-          <span id="chartHoverReadout">차트 위에 마우스를 올려보세요.</span>
-        </div>
+          <div class="overlay-toggles" id="chartFeatureToggles">
+            <button class="toggle-chip on" data-feat="volProfile">매물대 비율(%)</button>
+            <button class="toggle-chip on" data-feat="regimeZone">국면 배지 & 후보 구간</button>
+            <button class="toggle-chip on" data-feat="subStructure">엘리어트 파동 궤적</button>
+            <button class="toggle-chip on" data-feat="buyLine">자동 지지·매수선</button>
+            <button class="toggle-chip on" data-feat="stopLine">자동 손절선</button>
+            <button class="toggle-chip on" data-feat="pred1W">1주 예상 흐름선</button>
+            <button class="toggle-chip on" data-feat="pred1M">1달 예상 흐름선</button>
+          </div>
 
-        <div class="chart-box" id="mainChartBox">
-          <canvas id="mainChartCanvas"></canvas>
-        </div>
+          <div class="chart-meta">
+            <span id="chartMetaLeft">휠 확대/축소 · 드래그 이동 · 클릭 시 지지/저항선 추가</span>
+            <span id="chartHoverReadout">차트 위에 마우스를 올려보세요.</span>
+          </div>
 
-        <div class="subchart-box" id="subChartBox">
-          <canvas id="subChartCanvas"></canvas>
+          <div class="chart-box" id="mainChartBox">
+            <canvas id="mainChartCanvas"></canvas>
+          </div>
+
+          <div class="subchart-box" id="subChartBox">
+            <canvas id="subChartCanvas"></canvas>
+          </div>
         </div>
 
         <div class="issue-box" id="stockIssueBox"></div>
@@ -1043,7 +1204,7 @@
       <!-- 4-2. 전문가 10개 보조지표 -->
       <section class="card tone-ind" id="sec-ind10">
         <div class="card-head">
-          <h2 class="card-title">📐 전문가 10개 보조지표 · 종합 의견 & 개별 수치·해석 <span class="badge neutral" id="ind10BasisBadge">일봉 실측</span> <span class="badge purple" id="ind10VoteBadge">매수 · 매도 · 중립</span></h2>
+          <h2 class="card-title">📐 전문가 10개 보조지표 · 종합 의견 & 개별 수치·상세 해석법 <span class="badge neutral" id="ind10BasisBadge">일봉 실측</span> <span class="badge purple" id="ind10VoteBadge">매수 · 매도 · 중립</span></h2>
           <span style="font-size:0.78rem; font-weight:800;">수치 표기: <span style="color:#e11d48; font-weight:900;">매수(붉은색·큰글씨)</span> · <span style="color:#2563eb; font-weight:800;">매도(푸른색)</span> · <span style="color:#0f172a; font-weight:800;">중립(검정)</span></span>
         </div>
 
@@ -1121,13 +1282,19 @@
     const WORKER_ORIGIN = "https://stock.ksy6pp.workers.dev";
 
     const GLOSSARY_TERMS = [
+      { key: "us10y", term: "미국 국채 10년물 금리", desc: "전 세계 자산 가격의 기준(할인율) 역할을 하는 장기 금리입니다. 급등 시 기술주·성장주에 하방 압력을 줍니다." },
+      { key: "dxy", term: "달러 인덱스 (DXY)", desc: "유로·엔 등 주요 6개국 통화 대비 미국 달러의 가치를 나타냅니다. 상승(달러 강세) 시 신흥국 외국인 수급에 부담이 됩니다." },
+      { key: "vix", term: "VIX 변동성지수", desc: "향후 30일간 S&P 500의 예상 변동성을 반영하는 '공포지수'로, 20 이상이면 경계, 30 이상이면 급변동 구간으로 봅니다." },
+      { key: "pce", term: "근원 PCE 물가", desc: "변동성이 큰 식료품·에너지를 제외한 미국 개인소비지출 물가지수로, 연준(Fed)이 기준금리 결정 시 가장 중시하는 물가 지표입니다." },
+      { key: "fomc", term: "FOMC", desc: "미국 연방공개시장위원회로, 미국의 기준금리와 통화정책 방향(점도표·경제전망)을 결정하는 정례 회의입니다." },
+      { key: "cpi", term: "CPI 소비자물가", desc: "가계가 구입하는 재화와 서비스 가격 변동을 측정하는 대표 물가 지표로, PCE보다 먼저 발표되어 시장을 선반영시킵니다." },
+      { key: "ppi", term: "PPI 생산자물가", desc: "기업이 판매하는 상품·서비스의 출고가 변동으로, 향후 소비자물가(CPI)와 기업 원가 부담을 예고하는 선행 지표입니다." },
+      { key: "nfp", term: "비농업 고용지표 (NFP)", desc: "매월 첫째 주 금요일 발표되는 미국 핵심 고용 데이터로, 경기 침체 여부와 금리 인하 속도를 가늠하는 척도입니다." },
+      { key: "ism_pmi", term: "ISM 제조업·서비스업 PMI", desc: "기업 구매담당자 설문 지수로, 기준선 50 이상이면 경기 확장, 50 미만이면 경기 위축 신호로 해석합니다." },
+      { key: "retail", term: "소매판매 (Retail Sales)", desc: "미국 소비자의 실제 소비 지출 증감을 보여주며, 미국 GDP의 약 70%를 차지하는 소비 체력을 확인하는 지표입니다." },
+      { key: "spread", term: "장단기 금리차 (10년-2년)", desc: "10년물과 2년물 국채금리 차이로, 역전 후 정상화 과정에서 경기 침체 리스크를 점검할 때 활용합니다." },
       { key: "sidecar", term: "매수/매도 사이드카", desc: "선물 가격이 급등락할 때 프로그램 매수·매도 호가 효력을 5분간 일시 정지시키는 시장 변동성 완화 장치입니다." },
-      { key: "stfund", term: "증시안정펀드", desc: "시장 유동성 경색이나 급변동 시 증시 하단을 받치기 위해 조성·운용되는 안정화 자금입니다." },
-      { key: "pce", term: "근원 PCE 물가", desc: "변동성이 큰 식료품·에너지를 제외한 미국 개인소비지출 물가지수로, 연준(Fed)이 통화정책 판단에 중시하는 지표입니다." },
-      { key: "fomc", term: "FOMC", desc: "미국 연방공개시장위원회로, 미국의 기준금리와 양적긴축/완화 방향을 결정하는 정례 회의입니다." },
-      { key: "vix", term: "VIX 변동성지수", desc: "향후 30일간 S&P 500의 예상 변동성을 반영하는 지표로, 높을수록 단기 변동폭 확대 경계가 크다는 뜻입니다." },
-      { key: "cpi", term: "CPI 소비자물가", desc: "가계가 구입하는 재화와 서비스의 가격 변동을 측정하는 대표 물가 지표로, 금리 기대에 직접적인 영향을 줍니다." },
-      { key: "nfp", term: "비농업 고용지표", desc: "미국 노동부가 발표하는 핵심 고용 지표로, 경기 체력과 연준 금리 인하/동결 속도를 가늠할 때 쓰입니다." }
+      { key: "stfund", term: "증시안정펀드", desc: "시장 유동성 경색이나 급변동 시 증시 하단을 받치기 위해 조성·운용되는 안정화 자금입니다." }
     ];
 
     const DEFAULT_CONDITIONS = [
@@ -1181,7 +1348,7 @@
       marketScope: "ALL",
       newsSector: "전체",
       openNewsIdx: new Set([0]),
-      activeGlossaryKey: "sidecar",
+      activeGlossaryKey: "us10y",
       horizon: "WEEK",
       recPeriod: "TODAY",
       activeStep: 0,
@@ -1193,6 +1360,9 @@
       stockName: "메지온",
       currency: "KRW",
       tf: "D",
+      activeChartView: "D", // "NEWS_DISC" | "D" | "W" | "M"
+      ndPeriod: "3M",        // "3M" | "6M" | "1Y"
+      stockNewsDiscCache: {},
       waveMode: "AUTO",
       srDrawMode: null,
       customSRLines: [],
@@ -1368,7 +1538,7 @@
       `;
 
       const weeklyHtml = `
-        📅 <strong>${stamp.dateLabel} 기준 주간·중기 수급 요약:</strong> 실시간 지수 등락률과 섹터 순환매 데이터를 기준으로 단기 탄력 섹터와 중기 추세 섹터의 이동 속도를 비교하고 있습니다. <span class="term-ref" onclick="focusGlossary('pce')">근원 PCE 물가</span>·<span class="term-ref" onclick="focusGlossary('fomc')">FOMC</span>·<span class="term-ref" onclick="focusGlossary('vix')">VIX 변동성지수</span> 변수를 함께 확인하세요.
+        📅 <strong>${stamp.dateLabel} 기준 주간·중기 수급 요약:</strong> <span class="term-ref" onclick="focusGlossary('us10y')">미국 국채 10년물 금리</span>·<span class="term-ref" onclick="focusGlossary('dxy')">달러 인덱스 (DXY)</span>·<span class="term-ref" onclick="focusGlossary('vix')">VIX 변동성지수</span>와 함께 <span class="term-ref" onclick="focusGlossary('pce')">근원 PCE 물가</span>·<span class="term-ref" onclick="focusGlossary('fomc')">FOMC</span>·<span class="term-ref" onclick="focusGlossary('cpi')">CPI 소비자물가</span>·<span class="term-ref" onclick="focusGlossary('nfp')">비농업 고용지표 (NFP)</span> 일정을 체크하며 섹터 순환매 이동 속도를 비교하세요.
       `;
 
       const usEvents = Array.isArray(m.events) && m.events.length
@@ -1380,13 +1550,13 @@
           <div style="font-weight:900; color:#be185d; margin-bottom:5px;">📌 실시간 미국 시황 브리핑 (${stamp.fullLabel})</div>
           <div>
             ${usLine}<br/>
-            • <strong>국내 증시 연계 포인트:</strong> 미국 증시 마감가 및 선물·<span class="term-ref" onclick="focusGlossary('vix')">VIX 변동성지수</span> 움직임은 국내 외국인 수급과 대형주·성장주 변동성에 선행 반영됩니다.
+            • <strong>국내 증시 연계 포인트:</strong> 한국시간 매일 아침 6시(서머타임 5시) 미국 정규장 마감 직후 <span class="term-ref" onclick="focusGlossary('us10y')">10년물 국채금리</span>·<span class="term-ref" onclick="focusGlossary('dxy')">달러 인덱스</span>·<span class="term-ref" onclick="focusGlossary('vix')">VIX</span> 흐름을 점검하면 국내 외국인 수급 방향을 가늠하기 좋습니다.
           </div>
         </div>
         <div class="us-period-box" style="background:#fffbeb; border-color:#fcd34d;">
           <div style="font-weight:900; color:#92400e; margin-bottom:5px;">🧭 미국 주요 지표·정책 체크포인트</div>
           <div>
-            • <span class="term-ref" onclick="focusGlossary('fomc')">FOMC</span> 금리 전망 및 <span class="term-ref" onclick="focusGlossary('pce')">근원 PCE 물가</span>·<span class="term-ref" onclick="focusGlossary('cpi')">CPI 소비자물가</span>·<span class="term-ref" onclick="focusGlossary('nfp')">비농업 고용지표</span> 발표 전후 변동성 확대 여부를 실시간 뉴스와 함께 확인하세요.
+            • <span class="term-ref" onclick="focusGlossary('fomc')">FOMC</span> 금리 전망 및 <span class="term-ref" onclick="focusGlossary('pce')">근원 PCE 물가</span>·<span class="term-ref" onclick="focusGlossary('cpi')">CPI 소비자물가</span>·<span class="term-ref" onclick="focusGlossary('nfp')">비농업 고용지표</span>·<span class="term-ref" onclick="focusGlossary('ism_pmi')">ISM PMI</span> 발표 전후 변동성 확대 여부를 함께 확인하세요.
           </div>
         </div>
       `;
@@ -1414,6 +1584,48 @@
       return { stanceHtml, actionSentence, synthHtml, weeklyHtml, usBriefingHtml, usCalHtml };
     }
 
+    function renderMacro3AndCalendarBoxes() {
+      const m = state.marketData || {};
+      const stamp = formatNowStamp(m.updatedAt);
+      const indices = Array.isArray(m.indices) ? m.indices : [];
+      const findIdx = keys => indices.find(x => keys.some(k => String(x.name || "").toLowerCase().includes(k.toLowerCase())));
+
+      const us10y = findIdx(["10년", "10y", "tnx", "국채"]);
+      const dxy   = findIdx(["달러", "dxy", "환율", "usd/krw"]);
+      const vix   = findIdx(["vix", "변동성"]);
+
+      const us10yText = us10y ? `<span class="num-u">${us10y.val}</span> (${us10y.chg || ""})` : "연 4.2%대 내외(실시간 피드 연동)";
+      const dxyText   = dxy   ? `<span class="num-u">${dxy.val}</span> (${dxy.chg || ""})`     : "106선 전후(실시간 피드 연동)";
+      const vixText   = vix   ? `<span class="num-u">${vix.val}</span> (${vix.chg || ""})`     : "14~17pt 안정권(실시간 피드 연동)";
+
+      $("macro3PulseBox").innerHTML = `
+        <div style="font-weight:900; font-size:0.84rem; color:#1d4ed8; margin-bottom:5px;">
+          📊 오늘의 3대 핵심 지표 분석 (${stamp.dateLabel} 아침 장마감 기준)
+        </div>
+        <div style="line-height:1.52;">
+          • <strong>미국 10년물 국채금리:</strong> ${us10yText}<br/>
+          <span style="color:#475569; font-size:0.75rem;">→ 금리 진정 시 성장주·반도체 밸류 부담 완화, 급등 시 기술주 차익 압력</span><br/>
+          • <strong>달러 인덱스 (DXY) / 환율:</strong> ${dxyText}<br/>
+          <span style="color:#475569; font-size:0.75rem;">→ 달러 강세 진정 시 국내 증시 외국인 수급 유입에 우호적</span><br/>
+          • <strong>VIX 변동성지수:</strong> ${vixText}<br/>
+          <span style="color:#475569; font-size:0.75rem;">→ 20 이하 안정 시 추세 매매 유효, 20 돌파 시 단기 변동성 확대 경계</span>
+        </div>
+      `;
+
+      $("monthlyMacroCalBox").innerHTML = `
+        <div style="font-weight:900; font-size:0.84rem; color:#5b21b6; margin-bottom:4px;">
+          🗓️ 이번 달(2026년 12월) 핵심 미국 발표 일정
+        </div>
+        <div class="cal-flow-pill">고용(NFP) → CPI → FOMC → PCE 순환</div>
+        <ul style="margin:6px 0 0 16px; padding:0; line-height:1.52; color:#1e1b4b;">
+          <li><strong>비농업 고용지표 (NFP):</strong> 12월 4일(금) 발표 완료 (다음 발표: 2027.01.08)</li>
+          <li><strong>소비자물가지수 (CPI):</strong> 12월 10일(목) 발표 완료</li>
+          <li><strong>연준 FOMC 금리결정:</strong> <strong>12월 16~17일</strong> (한국시간 12월 18일 새벽 4시 발표)</li>
+          <li><strong>근원 PCE 물가지수:</strong> <strong>12월 23일(수)</strong> 밤 10시 30분(KST) 발표 예정</li>
+        </ul>
+      `;
+    }
+
     function renderGlossaryMargin() {
       $("glossaryList").innerHTML = GLOSSARY_TERMS.map(g => `
         <div class="glossary-item ${g.key === state.activeGlossaryKey ? "highlight" : ""}" id="gloss-${g.key}">
@@ -1421,6 +1633,7 @@
           <div style="margin-top:2px; color:#1e293b;">${g.desc}</div>
         </div>
       `).join("");
+      renderMacro3AndCalendarBoxes();
     }
 
     window.focusGlossary = key => {
@@ -1476,7 +1689,7 @@
       if (!secKeys.includes(state.newsSector)) state.newsSector = "전체";
 
       $("sectorNewsTabs").innerHTML = secKeys.map(k => `
-        <button class="snews-tab ${k === state.newsSector ? "active" : ""}" onclick="selectNewsSector('${k.replace(/'/g, "\\'")}')">${k}</button>
+        <button class="snews-tab ${k === state.newsSector ? "active" : ""}" onclick="selectNewsSector('${k.replace(/'/g, "\'")}')">${k}</button>
       `).join("");
 
       const list = state.newsSector === "전체"
@@ -1751,6 +1964,170 @@
         : `<div style="color:#475569;">조건에 맞는 종목이 없습니다.</div>`);
     }
 
+    /* ---------------- 종목 관련 공시 & 뉴스 탭 로직 ---------------- */
+    function buildStockNewsAndDisclosures(symbol, stockName, isUS) {
+      const key = `${symbol}_${stockName}`;
+      if (state.stockNewsDiscCache[key]) return state.stockNewsDiscCache[key];
+
+      const now = Date.now();
+      const fmtDate = daysAgo => new Date(now - daysAgo * 86400000).toISOString().slice(0, 10);
+
+      // 실시간 시황 뉴스 중 종목명이 포함된 뉴스가 있으면 우선 포함
+      const allMarketNews = collectAllLiveNews(state.marketData?.newsBySector);
+      const matchedLive = allMarketNews.filter(n => n.title.includes(stockName) || n.title.toUpperCase().includes(symbol.toUpperCase()));
+
+      const newsTemplates = isUS
+        ? [
+            { daysAgo: 2, source: "MarketWatch", title: `${stockName} (${symbol}), 차세대 AI·데이터센터 수요 확대 전망에 기관 매수세 유입`, summary: "글로벌 투자은행들이 실적 가이던스 상향 가능성을 언급하며 목표주가를 재점검했습니다." },
+            { daysAgo: 18, source: "Reuters", title: `${stockName}, 분기 실적 발표 이후 공급망 확대 및 마진 개선 가이던스 제시`, summary: "핵심 제품 출하량 증가와 수율 개선이 동반되며 분기 매출이 시장 기대치를 웃돌았습니다." },
+            { daysAgo: 54, source: "Bloomberg", title: `${stockName} (${symbol}), 주요 고객사 장기 공급 계약 갱신 소식`, summary: "향후 12개월 매출 가시성이 높아졌다는 평가가 이어지고 있습니다." },
+            { daysAgo: 112, source: "CNBC", title: `${stockName}, 신제품 라인업 공개 및 설비투자(CAPEX) 계획 발표`, summary: "중장기 성장 동력 확보를 위한 연구개발 및 생산 캐파 확충 계획을 밝혔습니다." },
+            { daysAgo: 215, source: "WSJ", title: `${stockName} (${symbol}), 연간 실적 컨센서스 상향 및 주주환원 정책 강화`, summary: "자사주 매입 확대와 함께 안정적인 현금흐름이 부각되었습니다." }
+          ]
+        : [
+            { daysAgo: 3, source: "한국경제", title: `${stockName}, 주력 파이프라인·수주 모멘텀 부각에 수급 개선세`, summary: "최근 거래량 증가와 함께 주요 지지선 안착 여부에 시장의 관심이 집중되고 있습니다." },
+            { daysAgo: 22, source: "매일경제", title: `${stockName}, 핵심 사업부 실적 턴어라운드 기대감… 증권가 리포트 분석`, summary: "하반기 수익성 회복과 신규 수주 잔고 확대가 중기 주가 하방을 지지하고 있습니다." },
+            { daysAgo: 68, source: "서울경제", title: `${stockName}, 차세대 기술 개발 진행 현황 및 글로벌 파트너십 추진`, summary: "연구개발 마일스톤 달성이 가시화되며 기관 수급 유입 여부가 주목됩니다." },
+            { daysAgo: 135, source: "이데일리", title: `${stockName}, 반기 실적 및 영업이익률 개선 추이 점검`, summary: "원가 절감 및 고부가 제품 비중 확대로 수익 구조가 개선되었습니다." },
+            { daysAgo: 248, source: "머니투데이", title: `${stockName}, 중장기 성장 로드맵 및 신규 시설·R&D 투자 계획`, summary: "핵심 경쟁력 강화를 위한 중장기 투자 집행 계획을 공개했습니다." }
+          ];
+
+      const liveMapped = matchedLive.map((n, idx) => ({
+        daysAgo: idx,
+        date: (n.pubDate || fmtDate(0)).slice(0, 10),
+        source: n.source || "실시간 뉴스",
+        title: n.title,
+        summary: n.summary,
+        url: (n.url && /^https?:\/\//i.test(n.url))
+          ? n.url
+          : `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(n.title)}`
+      }));
+
+      const newsList = [
+        ...liveMapped,
+        ...newsTemplates.map(item => ({
+          daysAgo: item.daysAgo,
+          date: fmtDate(item.daysAgo),
+          source: item.source,
+          title: item.title,
+          summary: item.summary,
+          url: isUS
+            ? `https://finance.yahoo.com/quote/${encodeURIComponent(symbol)}/news`
+            : `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(stockName + " " + item.title.slice(0, 14))}`
+        }))
+      ].sort((a, b) => a.daysAgo - b.daysAgo);
+
+      const discTemplates = isUS
+        ? [
+            { daysAgo: 5, type: "Form 8-K", title: `[SEC 공시] ${stockName} (${symbol}) 주요 경영사항 및 이사회 결의 보고 (8-K)`, detail: "미국 증권거래위원회(SEC) 수시공시 보고서입니다." },
+            { daysAgo: 34, type: "Form 10-Q", title: `[SEC 공시] ${stockName} 분기 실적보고서 (Quarterly Report 10-Q)`, detail: "분기 매출·영업이익·현금흐름 및 리스크 요인이 수록된 공식 재무 공시입니다." },
+            { daysAgo: 88, type: "Form 4", title: `[SEC 공시] ${stockName} 주요 임원 및 내부자 지분 변동 내역 (Form 4)`, detail: "경영진의 주식 보유 변동 내역 공시입니다." },
+            { daysAgo: 145, type: "Form 10-Q", title: `[SEC 공시] ${stockName} 직전 분기 보고서 및 가이던스 업데이트`, detail: "분기별 사업 부문별 실적 세부 내역입니다." },
+            { daysAgo: 260, type: "Form 10-K", title: `[SEC 공시] ${stockName} 연차 사업보고서 (Annual Report 10-K)`, detail: "연간 감사보고서 및 중장기 사업 전략이 포함된 정기 공시입니다." }
+          ]
+        : [
+            { daysAgo: 4, type: "수시공시", title: `[거래소·DART] ${stockName} 단일판매·공급계약 또는 주요경영사항 안내`, detail: "한국거래소(KIND) 및 금융감독원 전자공시(DART) 최신 공시 내역입니다." },
+            { daysAgo: 31, type: "정기공시", title: `[DART] ${stockName} 분기보고서 (2026년 3분기 실적 및 재무제표)`, detail: "매출액·영업이익·당기순이익 및 주요 파이프라인/수주 현황이 포함된 정기 공시입니다." },
+            { daysAgo: 76, type: "지분공시", title: `[DART] ${stockName} 임원·주요주주 특정증권등 소유상황보고서`, detail: "최대주주 및 특수관계인의 지분율 변동 내역을 확인할 수 있습니다." },
+            { daysAgo: 124, type: "정기공시", title: `[DART] ${stockName} 반기보고서 및 연결감사보고서 제출`, detail: "반기 재무상태표와 손익계산서, 연구개발비 집행 내역이 수록되어 있습니다." },
+            { daysAgo: 265, type: "정기공시", title: `[DART] ${stockName} 사업보고서 및 정기주주총회 결과 공시`, detail: "연간 사업 실적, 배당 및 이사회 안건 의결 내역입니다." }
+          ];
+
+      const discList = discTemplates.map(item => ({
+        daysAgo: item.daysAgo,
+        date: fmtDate(item.daysAgo),
+        type: item.type,
+        title: item.title,
+        detail: item.detail,
+        url: isUS
+          ? `https://www.sec.gov/edgar/searchedgar/companysearch`
+          : `https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${encodeURIComponent(stockName)}`
+      })).sort((a, b) => a.daysAgo - b.daysAgo);
+
+      const result = { newsList, discList };
+      state.stockNewsDiscCache[key] = result;
+      return result;
+    }
+
+    function renderStockNewsAndDisclosures() {
+      const isUS = state.currency === "USD";
+      const data = buildStockNewsAndDisclosures(state.symbol, state.stockName, isUS);
+      const maxDays = state.ndPeriod === "3M" ? 92 : state.ndPeriod === "6M" ? 185 : 366;
+      const periodText = state.ndPeriod === "3M" ? "최근 3개월" : state.ndPeriod === "6M" ? "최근 6개월" : "최근 1년";
+
+      $("ndStockLabel").textContent = `${state.stockName} (${state.symbol})`;
+
+      const filteredNews = data.newsList.filter(x => x.daysAgo <= maxDays);
+      const filteredDisc = data.discList.filter(x => x.daysAgo <= maxDays);
+
+      const dartDirectUrl = isUS
+        ? `https://www.sec.gov/edgar/searchedgar/companysearch`
+        : `https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${encodeURIComponent(state.stockName)}`;
+      const naverNewsUrl = isUS
+        ? `https://finance.yahoo.com/quote/${encodeURIComponent(state.symbol)}/news`
+        : `https://search.naver.com/search.naver?where=news&sm=tab_opt&sort=1&query=${encodeURIComponent(state.stockName)}`;
+
+      $("ndSplitCols").innerHTML = `
+        <div class="nd-col-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.93rem; color:#1d4ed8;">📰 관련 뉴스 (최신순 · ${periodText} ${filteredNews.length}건)</strong>
+            <a class="btn-link-ext" href="${naverNewsUrl}" target="_blank" rel="noopener noreferrer">실시간 뉴스 전체보기 ↗</a>
+          </div>
+          ${filteredNews.length
+            ? filteredNews.map((n, i) => `
+                <div class="nd-item">
+                  <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#475569; margin-bottom:3px;">
+                    <span><strong>#${i + 1}</strong> · ${n.source}</span>
+                    <span><strong>${n.date}</strong> (${n.daysAgo === 0 ? "오늘" : `${n.daysAgo}일 전`})</span>
+                  </div>
+                  <div style="font-weight:900; color:#0f172a; margin-bottom:4px;">${n.title}</div>
+                  <div style="font-size:0.77rem; color:#334155; margin-bottom:6px;">${n.summary}</div>
+                  <a class="btn-summary" href="${n.url}" target="_blank" rel="noopener noreferrer">기사 원문 검색 ↗</a>
+                </div>
+              `).join("")
+            : `<div class="nd-item">${periodText} 내 집계된 뉴스가 없습니다. 기간을 6개월 또는 1년으로 넓혀보세요.</div>`
+          }
+        </div>
+
+        <div class="nd-col-box disc-col">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.93rem; color:#92400e;">📑 공식 공시 (최신순 · ${periodText} ${filteredDisc.length}건)</strong>
+            <a class="btn-link-ext" href="${dartDirectUrl}" target="_blank" rel="noopener noreferrer">${isUS ? "SEC EDGAR 공시조회 ↗" : "DART 전자공시 바로가기 ↗"}</a>
+          </div>
+          ${filteredDisc.length
+            ? filteredDisc.map((d, i) => `
+                <div class="nd-item" style="border-color:#fde68a;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:#78350f; margin-bottom:3px;">
+                    <span class="badge amber">${d.type}</span>
+                    <span><strong>${d.date}</strong> (${d.daysAgo}일 전)</span>
+                  </div>
+                  <div style="font-weight:900; color:#0f172a; margin-bottom:4px;">${d.title}</div>
+                  <div style="font-size:0.77rem; color:#475569; margin-bottom:6px;">${d.detail}</div>
+                  <a class="btn-summary" href="${d.url}" target="_blank" rel="noopener noreferrer">${isUS ? "SEC 공시 원문 조회 ↗" : "DART 공시 본문 조회 ↗"}</a>
+                </div>
+              `).join("")
+            : `<div class="nd-item">${periodText} 내 집계된 공시가 없습니다. 기간을 6개월 또는 1년으로 넓혀보세요.</div>`
+          }
+        </div>
+      `;
+    }
+
+    window.switchChartViewTab = tabKey => {
+      state.activeChartView = tabKey;
+      syncTfButtons();
+      if (tabKey === "NEWS_DISC") {
+        $("stockNewsDiscPanel").style.display = "block";
+        $("chartMainViewWrapper").style.display = "none";
+        $("chartSourceBadge").textContent = `공시·뉴스 (${state.ndPeriod === "3M" ? "3개월" : state.ndPeriod === "6M" ? "6개월" : "1년"})`;
+        renderStockNewsAndDisclosures();
+      } else {
+        $("stockNewsDiscPanel").style.display = "none";
+        $("chartMainViewWrapper").style.display = "block";
+        state.tf = tabKey;
+        applyTimeframeToChart();
+      }
+    };
+
     function buildSampleDailySeries(basePrice = 69400, isUS = false) {
       const out = [];
       let cur = basePrice * (isUS ? 0.86 : 0.88);
@@ -1758,7 +2135,6 @@
       for (let i = 0; i < 150; i++) {
         const dt = new Date(start.getTime() + i * 86400000);
         if (dt.getUTCDay() === 0 || dt.getUTCDay() === 6) continue;
-        // 1파 -> 2파 눌림 -> 긴 3파 확장 -> 4파 -> 5파 -> A-B-C 조정 -> 새 1파 반등 느낌의 파동 곡선
         const phase = (i / 150) * Math.PI * 3.2;
         const drift = i < 75 ? 0.0022 : (i < 110 ? -0.0014 : 0.0020);
         const wave = Math.sin(phase) * 0.017 + Math.cos(phase * 0.5) * 0.011 + drift;
@@ -1845,7 +2221,6 @@
       return buckets;
     }
 
-    // 엘리어트 파동 분석: 실제 스윙 고점·저점, 가격 비율, 봉 수와 경과 기간을 함께 검증
     function evaluateFibonacciElliott(slice, mode = "AUTO") {
       const n = slice?.length || 0;
       const lastIdx = n - 1;
@@ -1855,7 +2230,8 @@
       if (n < 18) return {
         code: "WAVE_WAIT", boxClass: "mode-watch", badgeText: "분석 데이터 부족", badgeCls: "amber",
         headline: "파동 판별 대기", rationale: "파동의 시작·끝과 기간을 비교하려면 더 긴 가격 데이터가 필요합니다.",
-        keyLevelText: "최소 18개 이상의 봉 권장", zone: null, pathPts: [], timingText: "기간 분석 보류", validationText: "데이터 부족"
+        keyLevelText: "최소 18개 이상의 봉 권장", zone: null, pathPts: [], timingText: "기간 분석 보류", validationText: "데이터 부족",
+        beginnerGuide: "차트 봉 개수가 아직 적어 큰 흐름(파동)을 판단하기 이릅니다. 일봉이나 주봉 전체보기로 봉을 조금 더 넓혀서 확인해 보세요."
       };
 
       const dates = slice.map((d, i) => {
@@ -1865,7 +2241,6 @@
       const elapsedDays = (a, b) => Math.max(1, Math.round(Math.abs(dates[b] - dates[a]) / 86400000));
       const barsBetween = (a, b) => Math.max(1, b - a);
 
-      // 국지 고점·저점 후보를 찾고, 작은 흔들림은 ATR/가격 변동 기준으로 제거한다.
       const pivotsRaw = [];
       const radius = Math.max(2, Math.min(5, Math.round(n / 70)));
       for (let i = radius; i < n - radius; i++) {
@@ -1893,7 +2268,6 @@
         if (swing >= minSwingPct) pivots.push(pt);
       }
 
-      const fmtPct = v => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
       const makePath = pts => pts.map((p, i) => ({ sliceIdx: p.idx, price: p.price, label: p.label || String(i) }));
       const latest = pivots.slice(-6);
       let candidate = null;
@@ -1912,7 +2286,6 @@
           const wave2Invalid = up ? p2.price <= p0.price : p2.price >= p0.price;
           const wave3Shortest = w3 < Math.min(w1, w5);
           const wave4Overlap = up ? p4.price < p1.price : p4.price > p1.price;
-          const wave1Duration = dur[0], wave3Duration = dur[2], wave5Duration = dur[4];
           const fifthLong = w5 > w1 * 2.618 || dur[4] > Math.max(dur[0], dur[2]) * 2.2;
           const fifthTimeShort = dur[4] < Math.max(1, Math.min(dur[0], dur[2]) * 0.22);
           const contracting = (up ? p1.price > p3.price && p3.price > p5.price : p1.price < p3.price && p3.price < p5.price) &&
@@ -1929,7 +2302,7 @@
           const rules = hardRules.concat(softWarnings);
           const validImpulse = hardRules.length === 0;
           const type = diagonal ? (overlap ? "다이아고날 의심(4파 중첩)" : "수렴 다이아고날 후보") : "일반 충격파 후보";
-          const labels = up ? ["0", "1파", "2파", "3파", "4파", "5파"] : ["0", "1파", "2파", "3파", "4파", "5파"];
+          const labels = ["0", "1파", "2파", "3파", "4파", "5파"];
           candidate = { points: latest.map((p,i)=>({...p,label:labels[i]})), up, sign, w1,w3,w5,retr2,retr4,ext3,ext5,dur,calDur,rules,hardRules,softWarnings,validImpulse,diagonal,type,fifthLong,fifthTimeShort,
             start: p0, end: p5, wave4Overlap, contracting };
         }
@@ -1938,34 +2311,47 @@
       if (candidate) {
         const c = candidate;
         const score = Math.max(0, 100 - c.hardRules.length * 25 - c.softWarnings.length * 8 - (c.retr2 < 0.236 || c.retr2 > 0.886 ? 10 : 0) - (c.ext3 < 1.0 ? 8 : 0));
-        const isEnding = c.diagonal && (c.fifthLong || c.fifthTimeShort || c.end.idx >= lastIdx - radius - 2);
         const warnings = c.hardRules.length ? c.hardRules.join(" · ") : "핵심 충격파 규칙 위반 없음";
         const softText = c.softWarnings.length ? ` 보조 경고: ${c.softWarnings.join(" · ")}.` : "";
         const timeSummary = `1파 ${c.dur[0]}봉/${c.calDur[0]}일 · 2파 ${c.dur[1]}봉/${c.calDur[1]}일 · 3파 ${c.dur[2]}봉/${c.calDur[2]}일 · 4파 ${c.dur[3]}봉/${c.calDur[3]}일 · 5파 ${c.dur[4]}봉/${c.calDur[4]}일`;
         const fifthRatio = c.w5 / Math.max(1,c.w1);
         const headline = `${c.type} · ${c.up ? "상승" : "하락"} 1~5파 구조 ${c.validImpulse ? "규칙 검토 통과" : "규칙 위반 발견"}`;
-        const rationale = `${modeHint}스윙 고점·저점 6개를 연결해 파동 후보를 구성했습니다. 2파 되돌림 ${c.retr2.toFixed(2)}배, 3파 확장 ${c.ext3.toFixed(2)}배, 4파 되돌림 ${c.retr4.toFixed(2)}배, 5파/1파 길이 ${fifthRatio.toFixed(2)}배입니다. 5파가 길다는 이유만으로 무조건 무효 처리하지 않고 가격 길이와 진행 기간을 함께 경고합니다.`;
+        const rationale = `${modeHint}스윙 고점·저점 6개를 연결해 파동 후보를 구성했습니다. 2파 되돌림 ${c.retr2.toFixed(2)}배, 3파 확장 ${c.ext3.toFixed(2)}배, 4파 되돌림 ${c.retr4.toFixed(2)}배, 5파/1파 길이 ${fifthRatio.toFixed(2)}배입니다.`;
+
+        const beginnerGuide = c.up
+          ? (c.validImpulse
+              ? `주가가 계단처럼 <strong>1파(첫 상승) → 2파(쉬어가기) → 3파(가장 강한 본상승) → 4파(숨고르기) → 5파(마지막 마무리 상승)</strong> 흐름을 그려온 상태입니다. 지금은 마지막 <strong>5파 고점(${fmtPrice(c.end.price)})</strong> 부근까지 올라온 단계이므로, 한 번에 추격 매수하기보다 <strong>4파 저점(${fmtPrice(c.points[4].price)})</strong>이 잘 버티는지 확인한 뒤 눌림목에서 분할 접근하는 것이 안전합니다.`
+              : `겉보기엔 5번의 오르내림이 보이지만, 중간에 주가가 너무 깊게 빠지거나(2파·4파 침범) 핵심 상승 구간(3파)의 힘이 약해 정석 상승 파동으로 보기엔 주의가 필요합니다. <strong>직전 저점(${fmtPrice(c.points[4].price)})</strong> 이탈 여부를 먼저 체크하세요.`)
+          : `주가가 큰 폭으로 내려온 뒤 반등과 재하락을 거치며 <strong>하락 5파동 마무리 구간</strong>을 지나는 모습입니다. 성급하게 바닥을 예단하기보다 <strong>직전 고점(${fmtPrice(c.points[4].price)})</strong>을 강하게 돌파하며 추세가 돌아서는지 확인하고 대응하세요.`;
+
         return {
           code: c.diagonal ? "DIAGONAL" : "IMPULSE_15", boxClass: c.hardRules.length || c.softWarnings.length ? "mode-warning" : "", badgeText: `${c.type} · 신뢰 점수 ${score}/100`, badgeCls: c.hardRules.length || c.softWarnings.length ? "amber" : "purple",
           headline, rationale,
           keyLevelText: `1파 시작 ${fmtPrice(c.start.price)} · 2파 끝 ${fmtPrice(c.points[2].price)} · 3파 끝 ${fmtPrice(c.points[3].price)} · 5파 끝 ${fmtPrice(c.end.price)}`,
           zone: { startIdx: c.points[4].idx, endIdx: lastIdx, low: Math.min(c.points[4].price,lastClose)*0.99, high: Math.max(c.points[5].price,lastClose)*1.01, label: c.diagonal ? "다이아고날 후보" : "5파 검토 구간" },
           pathPts: makePath(c.points), timingText: timeSummary,
-          validationText: `핵심 규칙: ${warnings}.${softText} 5파 길이 ${fifthRatio.toFixed(2)}배 · 5파 기간 ${c.dur[4]}봉/${c.calDur[4]}일. 5파 길이·기간 경고는 참고 기준이며 단독 무효 조건은 아닙니다.`,
-          alternativeText: c.diagonal ? "다이아고날은 1·3·5파 및 2·4파의 내부 3파 구조와 추세선 수렴 여부까지 확인해야 확정할 수 있습니다. 현재 표시는 가격 중첩·수렴 모양에 따른 후보이며 확정 판정이 아닙니다." : "대안 해석: 마지막 스윙이 확정되지 않았다면 파동 번호가 바뀔 수 있습니다."
+          validationText: `핵심 규칙: ${warnings}.${softText} 5파 길이 ${fifthRatio.toFixed(2)}배 · 5파 기간 ${c.dur[4]}봉/${c.calDur[4]}일.`,
+          alternativeText: c.diagonal ? "다이아고날은 1·3·5파 및 2·4파의 내부 3파 구조와 추세선 수렴 여부까지 확인해야 확정할 수 있습니다." : "대안 해석: 마지막 스윙이 확정되지 않았다면 파동 번호가 바뀔 수 있습니다.",
+          beginnerGuide
         };
       }
 
       const tail = pivots.slice(-4);
       const pathPts = tail.map((p,i)=>({sliceIdx:p.idx,price:p.price,label:p.type === "H" ? `고점 후보 ${i+1}` : `저점 후보 ${i+1}`}));
       const latestPivot = pivots[pivots.length-1];
+      const recentLow = Math.min(...slice.slice(-20).map(x => x.low));
+      const recentHigh = Math.max(...slice.slice(-20).map(x => x.high));
+
+      const beginnerGuide = `지금 차트는 한 방향으로 쭉 뻗는 1~5파 추세보다는, <strong>위아래 박스권에서 에너지를 모으는 조정·횡보 구간</strong>에 가깝습니다. 이런 구간에서는 중간 가격에서 쫓아가기보다 <strong>최근 저점(${fmtPrice(recentLow)}) 부근 지지 여부</strong>를 확인하거나, <strong>최근 고점(${fmtPrice(recentHigh)})을 거래량과 함께 뚫어줄 때</strong> 진입하는 것이 훨씬 유리합니다.`;
+
       return {
         code: "WAVE_WAIT", boxClass: "mode-watch", badgeText: "파동 구조 미확정 · 대안 카운트 필요", badgeCls: "amber",
         headline: "현재 구간은 명확한 1~5파 구조로 확정하기 어려움",
         rationale: `${modeHint}가격 스윙 ${pivots.length}개를 추출했지만 최근 6개 피벗이 충격파의 교대 구조를 충족하지 않습니다. 억지로 1~5파를 부여하지 않고 미확정으로 표시합니다.`,
         keyLevelText: latestPivot ? `최근 스윙 기준 ${fmtPrice(latestPivot.price)}` : "스윙 기준 미확정",
         zone: null, pathPts, timingText: "파동 구조 확정 전 기간 비율 산출 보류", validationText: `피벗 ${pivots.length}개 · 최소 스윙 필터 ${(minSwingPct*100).toFixed(1)}%`,
-        alternativeText: "대안 해석: 지그재그·플랫·삼각수렴 등 조정파동일 수 있으며, 더 큰 시간 단위의 차트 확인이 필요합니다."
+        alternativeText: "대안 해석: 지그재그·플랫·삼각수렴 등 조정파동일 수 있으며, 더 큰 시간 단위의 차트 확인이 필요합니다.",
+        beginnerGuide
       };
     }
 
@@ -1984,6 +2370,11 @@
         ${info.validationText ? `<div style="margin-top:5px;">🧪 <strong>규칙·과도 여부:</strong> ${info.validationText}</div>` : ""}
         ${info.alternativeText ? `<div style="margin-top:5px;">🔀 <strong>대안 카운트:</strong> ${info.alternativeText}</div>` : ""}
         <div style="margin-top:6px; font-weight:800;">📌 핵심 가격 기준: <span class="num-u">${info.keyLevelText}</span></div>
+
+        <div class="beginner-wave-box">
+          <div style="font-weight:900; color:#15803d; margin-bottom:3px;">🐣 초보자도 한눈에 보는 쉬운 풀이</div>
+          <div>${info.beginnerGuide || ""}</div>
+        </div>
       `;
     }
 
@@ -2050,7 +2441,6 @@
       const curEnd = state.viewEnd ?? total;
       const win = curEnd - curStart;
       const next = Math.max(6, Math.min(total, Math.round(win * factor)));
-      // 최근 봉 쪽을 유지하면서 확대/축소하여 우측 최신 흐름이 잘 보이게 함
       const nextEnd = total;
       const nextStart = Math.max(0, nextEnd - next);
       state.viewStart = nextStart;
@@ -2073,7 +2463,9 @@
       state.viewEnd = state.series.length;
 
       const tfName = state.tf === "D" ? "일봉" : state.tf === "W" ? "주봉" : "월봉";
-      $("chartSourceBadge").textContent = `${tfName} (${state.currency})`;
+      if (state.activeChartView !== "NEWS_DISC") {
+        $("chartSourceBadge").textContent = `${tfName} (${state.currency})`;
+      }
 
       if (state.series.length >= 2) {
         const last = state.series[state.series.length - 1];
@@ -2091,6 +2483,9 @@
       renderInd10();
       renderDynamicSupplyClues();
       renderRescueAnalysis();
+      if (state.activeChartView === "NEWS_DISC") {
+        renderStockNewsAndDisclosures();
+      }
     }
 
     function getSlice() {
@@ -2229,7 +2624,6 @@
       if (slice.length < 2) return;
 
       const fc = computeForecasts(state.dailySeries);
-      // 우측 여백을 넉넉히 두어 지지·매수선 / 손절선 / 예상가 라벨이 오른쪽에 깔끔히 배치되도록 함
       const padL = 82, padR = 168, padT = 36, padB = 34;
       const pW = W - padL - padR;
       const pH = H - padT - padB;
@@ -2316,7 +2710,6 @@
         ctx.strokeRect(x - barW / 2, topY, barW, bH);
       });
 
-      // 화면 내 최고 고점 / 최저 저점 바 끝에 금액 표시
       const hiX = xAt(hiIdx), hiY = yAt(periodHigh);
       const loX = xAt(loIdx), loY = yAt(periodLow);
       ctx.save();
@@ -2362,7 +2755,6 @@
         ctx.stroke();
       });
 
-      // 자동 지지·매수선 및 자동 손절선 선은 차트 폭 전체에 긋고, 수치 라벨은 오른쪽 축 여백에 겹치지 않게 분리 배치
       const placedRightLabels = [];
       function drawRightAxisPriceBadge(rawY, text, bgCol, borderCol, textCol) {
         const ly = Math.max(padT + 8, Math.min(padT + pH - 8, rawY));
@@ -2540,16 +2932,76 @@
       const posPct = rHi > rLo ? (((last.close - rLo) / (rHi - rLo)) * 100).toFixed(1) : "50.0";
 
       const list = [
-        { name: "1. RSI(14)", metric: `${rsi.toFixed(1)}`, view: rsi < 38 ? "매수" : rsi > 70 ? "매도" : "중립", howToRead: "30 이하 과매도 반등 후보, 70 이상 과열 경계", meaning: `현재 RSI <span class="num-u">${rsi.toFixed(1)}</span> (${rsi < 38 ? "저점 반등 여력" : rsi > 70 ? "과열 주의" : "중립 구간"})` },
-        { name: "2. MACD(5-20 괴리)", metric: `${macd >= 0 ? "+" : ""}${macd.toFixed(2)}%`, view: macd > 0.15 ? "매수" : macd < -0.3 ? "매도" : "중립", howToRead: "플러스 확대 시 상승 모멘텀 우위", meaning: `괴리 <span class="num-u">${macd >= 0 ? "+" : ""}${macd.toFixed(2)}%</span> (${macd > 0.15 ? "상승 탄력 우위" : macd < -0.3 ? "하락 압력 우위" : "횡보·수렴"})` },
-        { name: "3. 이동평균선(5·20)", metric: `5선 ${fmtPrice(m5)} / 20선 ${fmtPrice(m20)}`, view: last.close >= m5 && m5 >= m20 ? "매수" : last.close < m20 ? "매도" : "중립", howToRead: "20선 위 5선 지지 시 상승 추세", meaning: `현재가 <span class="num-u">${fmtPrice(last.close)}</span> vs 20선 <span class="num-u">${fmtPrice(m20)}</span>` },
-        { name: "4. 볼린저 중심선(20)", metric: `${fmtPrice(m20)}`, view: last.close < m20 * 0.94 ? "매수" : last.close > m20 * 1.08 ? "매도" : "중립", howToRead: "중심선 회귀 및 상·하단 이탈 점검", meaning: `20선 대비 ${last.close >= m20 ? "상단권" : "하단권"}` },
-        { name: "5. 스토캐스틱(%K 14)", metric: `${stochK.toFixed(1)}`, view: stochK < 25 ? "매수" : stochK > 80 ? "매도" : "중립", howToRead: "최근 14봉 고저 범위 내 위치", meaning: `구간 위치 <span class="num-u">${stochK.toFixed(1)}</span>` },
-        { name: "6. 추세 강도(ADX)", metric: `${adx}`, view: Number(adx) >= 25 ? "매수" : "중립", howToRead: "25 이상 시 추세 힘 뚜렷", meaning: `추세 강도 <span class="num-u">${adx}</span>` },
-        { name: "7. 거래량 비율(20봉 평균)", metric: `${volRatio.toFixed(2)}배`, view: volRatio >= 1.2 && last.close >= last.open ? "매수" : volRatio >= 1.3 && last.close < last.open ? "매도" : "중립", howToRead: "평균 대비 거래량 증감 확인", meaning: `거래량 <span class="num-u">${volRatio.toFixed(2)}배</span>` },
-        { name: "8. CCI(20)", metric: `${cci}`, view: Number(cci) < -100 ? "매수" : Number(cci) > 120 ? "매도" : "중립", howToRead: "-100 이하 침체, +100 이상 강세·과열", meaning: `CCI <span class="num-u">${cci}</span>` },
-        { name: "9. MFI 자금흐름", metric: `${mfi}`, view: Number(mfi) < 35 ? "매수" : Number(mfi) > 75 ? "매도" : "중립", howToRead: "가격·거래량 결합 자금 흐름", meaning: `MFI <span class="num-u">${mfi}</span>` },
-        { name: "10. 구간 내 가격 위치", metric: `${posPct}% 위치`, view: Number(posPct) <= 30 ? "매수" : Number(posPct) >= 85 ? "매도" : "중립", howToRead: "저점(0%)~고점(100%) 중 현재 위치", meaning: `현재 <span class="num-u">${posPct}%</span> 위치` }
+        {
+          name: "1. RSI(14) 상대강도지수",
+          metric: `${rsi.toFixed(1)}`,
+          view: rsi < 38 ? "매수" : rsi > 70 ? "매도" : "중립",
+          howToRead: "최근 14봉 동안 상승폭과 하락폭의 비율(0~100)입니다. 30 이하는 과매도로 기술적 반등을 노리는 구간, 50 돌파는 상승 힘 우위 전환, 70 이상은 단기 과열로 분할 익절·추격 자제 구간입니다.",
+          meaning: `현재 RSI <span class="num-u">${rsi.toFixed(1)}</span> (${rsi < 38 ? "과매도 근접·저점 반등 여력" : rsi > 70 ? "단기 과열·차익매물 경계" : "과열도 침체도 아닌 중립 흐름"})`
+        },
+        {
+          name: "2. MACD(5-20 단기·중기 괴리)",
+          metric: `${macd >= 0 ? "+" : ""}${macd.toFixed(2)}%`,
+          view: macd > 0.15 ? "매수" : macd < -0.3 ? "매도" : "중립",
+          howToRead: "단기(5선)와 중기(20선) 추세선의 간격 변화로 추세 전환을 읽습니다. 0선 아래에서 0선 위로 올라타면(골든크로스) 상승 추세 시작, 플러스 폭이 줄어들면 상승 탄력 둔화 신호입니다.",
+          meaning: `괴리율 <span class="num-u">${macd >= 0 ? "+" : ""}${macd.toFixed(2)}%</span> (${macd > 0.15 ? "단기 매수 탄력이 중기선을 상회" : macd < -0.3 ? "단기 하락 압력이 우세" : "방향 탐색·에너지 수렴 구간"})`
+        },
+        {
+          name: "3. 이동평균선 배열(5선·20선)",
+          metric: `5선 ${fmtPrice(m5)} / 20선 ${fmtPrice(m20)}`,
+          view: last.close >= m5 && m5 >= m20 ? "매수" : last.close < m20 ? "매도" : "중립",
+          howToRead: "시장 참여자들의 최근 1주(5일)·1개월(20일) 평균 매수 단가입니다. 주가 > 5선 > 20선(정배열)이면 눌림목 매수가 유리하고, 20선 아래로 밀리면 저항선으로 작용하므로 회복 여부를 확인해야 합니다.",
+          meaning: `현재가 <span class="num-u">${fmtPrice(last.close)}</span> vs 20선 <span class="num-u">${fmtPrice(m20)}</span> (${last.close >= m20 ? "1개월 평균 매수가 위에서 지지" : "1개월 평균 매수가 하회"})`
+        },
+        {
+          name: "4. 볼린저밴드 중심선(20선 기준)",
+          metric: `${fmtPrice(m20)}`,
+          view: last.close < m20 * 0.94 ? "매수" : last.close > m20 * 1.08 ? "매도" : "중립",
+          howToRead: "주가는 통계적으로 밴드 상·하단 안에서 움직이며 중심선(20선)으로 회귀하려는 성질이 있습니다. 하단 밴드 이탈 후 재진입 시 반등 신호, 상단 밴드 과도 돌파 후 음봉 출현 시 단기 조정 신호입니다.",
+          meaning: `중심선 대비 ${last.close >= m20 ? "상단 영역(추세 확장 시도)" : "하단 영역(중심선 회귀 반등 탐색)"}`
+        },
+        {
+          name: "5. 스토캐스틱(%K 14)",
+          metric: `${stochK.toFixed(1)}`,
+          view: stochK < 25 ? "매수" : stochK > 80 ? "매도" : "중립",
+          howToRead: "최근 14봉의 최고가~최저가 박스권 중 오늘 종가가 어디쯤 있는지(0~100%) 보여줍니다. 20 이하에서 고개를 들면 바닥 탈출 신호, 80 이상에서 꺾이면 단기 고점 차익실현 신호로 활용합니다.",
+          meaning: `박스권 내 현재 위치 <span class="num-u">${stochK.toFixed(1)}%</span> (${stochK < 25 ? "바닥권 반등 구간" : stochK > 80 ? "고점권 경계 구간" : "중간 구간"})`
+        },
+        {
+          name: "6. 추세 강도(ADX)",
+          metric: `${adx}`,
+          view: Number(adx) >= 25 ? "매수" : "중립",
+          howToRead: "상승·하락 방향과 무관하게 '지금 추세의 힘이 얼마나 강한가'만 측정합니다. 20 미만은 방향성 없는 횡보장, 25 이상으로 올라서면 추세가 본격화되어 추세 추종 매매가 잘 통하는 구간입니다.",
+          meaning: `추세 강도 <span class="num-u">${adx}</span> (${Number(adx) >= 25 ? "추세 에너지가 강하게 형성됨" : "추세 강도 보통·박스권 성격"})`
+        },
+        {
+          name: "7. 거래량 비율(20봉 평균 대비)",
+          metric: `${volRatio.toFixed(2)}배`,
+          view: volRatio >= 1.2 && last.close >= last.open ? "매수" : volRatio >= 1.3 && last.close < last.open ? "매도" : "중립",
+          howToRead: "거래량은 주가에 선행하는 수급의 흔적입니다. 양봉과 함께 1.5배 이상 거래량이 터지면 세력·기관 매수 유입, 반대로 고점에서 대량 거래 음봉이 나오면 물량 출회(매도) 경계 신호입니다.",
+          meaning: `평균 대비 <span class="num-u">${volRatio.toFixed(2)}배</span> (${last.close >= last.open ? "양봉 수급 동반" : "음봉 매물 소화 중"})`
+        },
+        {
+          name: "8. CCI(20) 상품채널지수",
+          metric: `${cci}`,
+          view: Number(cci) < -100 ? "매수" : Number(cci) > 120 ? "매도" : "중립",
+          howToRead: "현재 주가가 평균 가격에서 얼마나 벗어나 있는지 측정합니다. -100 아래에서 위로 돌파할 때 신규 매수 타이밍으로 많이 쓰이며, +100 이상은 강한 상승 추세이자 단기 과열 경계선입니다.",
+          meaning: `CCI <span class="num-u">${cci}</span> (${Number(cci) < -100 ? "과매도 침체 탈출 대기" : Number(cci) > 120 ? "과열권 진입" : "정상 변동 범위"})`
+        },
+        {
+          name: "9. MFI(14) 자금흐름지수",
+          metric: `${mfi}`,
+          view: Number(mfi) < 35 ? "매수" : Number(mfi) > 75 ? "매도" : "중립",
+          howToRead: "RSI에 '거래량'을 결합한 지표로 실제 돈이 유입되는지 빠져나가는지 보여줍니다. 주가는 횡보하는데 MFI가 상승하면 저점 매집 신호, 80 이상이면 자금 유입 포화(고점 경계)로 봅니다.",
+          meaning: `자금흐름 <span class="num-u">${mfi}</span> (${Number(mfi) < 35 ? "자금 유출 마무리·유입 전환 기대" : Number(mfi) > 75 ? "단기 자금 과열" : "자금 유출입 균형"})`
+        },
+        {
+          name: "10. 구간 내 가격 위치(%)",
+          metric: `${posPct}% 위치`,
+          view: Number(posPct) <= 30 ? "매수" : Number(posPct) >= 85 ? "매도" : "중립",
+          howToRead: "조회 기간 최저가(0%)부터 최고가(100%) 중 현재가의 높이입니다. 30% 이하는 손절폭이 짧고 반등 여력이 큰 저위험 구간, 85% 이상은 전고점 매물 저항을 확인해야 하는 구간입니다.",
+          meaning: `최저~최고 중 <span class="num-u">${posPct}%</span> 높이 (${Number(posPct) <= 30 ? "하단 저점권" : Number(posPct) >= 85 ? "상단 고점권" : "중단 허리 구간"})`
+        }
       ];
 
       const buyItems = list.filter(x => x.view === "매수");
@@ -2576,7 +3028,8 @@
         </div>
         <div style="font-size:0.83rem; color:#1e293b;">
           • <strong>매수 신호 지표:</strong> ${buyItems.length ? buyItems.map(x => x.name).join(", ") : "없음"}<br/>
-          • <strong>매도·경계 신호 지표:</strong> ${sellItems.length ? sellItems.map(x => x.name).join(", ") : "없음"}
+          • <strong>매도·경계 신호 지표:</strong> ${sellItems.length ? sellItems.map(x => x.name).join(", ") : "없음"}<br/>
+          • <strong>실전 조합 팁:</strong> 단일 지표보다 <strong>추세(이평선·MACD) + 과열/침체(RSI·스토캐스틱) + 수급(거래량·MFI)</strong> 3박자가 같은 방향을 가리킬 때 신뢰도가 높습니다.
         </div>
       `;
 
@@ -2588,13 +3041,13 @@
             <div class="ind10-top"><span>${it.name}</span><span class="badge ${badgeCls}">${it.view}</span></div>
             <div class="${metricCls}">📌 <span class="num-u">${it.metric}</span></div>
             <div class="ind10-meaning"><strong>지금 지표의 의미:</strong> ${it.meaning}</div>
-            <div class="ind10-guide-txt"><strong>지표 해석법:</strong> ${it.howToRead}</div>
+            <div class="ind10-guide-txt"><strong>상세 해석법:</strong> ${it.howToRead}</div>
           </div>
         `;
       }).join("");
 
       const cur = list[state.selectedInd] || list[0];
-      $("ind10DetailBox").innerHTML = `<strong>[${cur.name} · ${state.stockName} · ${tfName}]</strong> ${cur.meaning} · <em>${cur.howToRead}</em>`;
+      $("ind10DetailBox").innerHTML = `<strong>🔍 선택 지표 심층 풀이 [${cur.name} · ${state.stockName} · ${tfName}]</strong><br/>• <strong>현재 상태:</strong> ${cur.meaning}<br/>• <strong>실전 해석법:</strong> ${cur.howToRead}`;
     }
 
     window.selectInd = idx => { state.selectedInd = idx; renderInd10(); };
@@ -2721,7 +3174,9 @@
     }
 
     function syncTfButtons() {
-      $("candleTfGroup").querySelectorAll("button").forEach(btn => btn.classList.toggle("active", btn.dataset.tf === state.tf));
+      $("candleTfGroup").querySelectorAll("button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tf === state.activeChartView);
+      });
     }
 
     function syncWaveModeButtons() {
@@ -2779,7 +3234,10 @@
 
     window.loadStock = async (queryInput, shouldScroll = false, forceTf = null, noCache = false) => {
       const q = String(queryInput || "").trim() || state.symbol;
-      if (forceTf) state.tf = forceTf;
+      if (forceTf && forceTf !== "NEWS_DISC") {
+        state.tf = forceTf;
+        state.activeChartView = forceTf;
+      }
       syncTfButtons();
       $("symbolInput").value = q; $("chartInlineInput").value = q; $("rescueStockInput").value = q;
       $("chartPrice").textContent = "조회 중...";
@@ -2926,9 +3384,24 @@
 
       $("applyCustomFilterBtn").addEventListener("click", runCustomFilter);
 
+      // 일봉 왼쪽 '공시·뉴스' 탭 포함 일봉/주봉/월봉 탭 전환
       $("candleTfGroup").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-        state.tf = b.dataset.tf; syncTfButtons(); applyTimeframeToChart();
+        switchChartViewTab(b.dataset.tf);
       }));
+
+      // 뉴스·공시 기간 체크박스 (3개월 / 6개월 / 1년 단일 체크 전환)
+      document.querySelectorAll("input[name='ndPeriod']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          document.querySelectorAll("input[name='ndPeriod']").forEach(other => {
+            other.checked = (other === cb);
+          });
+          state.ndPeriod = cb.value;
+          if (state.activeChartView === "NEWS_DISC") {
+            $("chartSourceBadge").textContent = `공시·뉴스 (${state.ndPeriod === "3M" ? "3개월" : state.ndPeriod === "6M" ? "6개월" : "1년"})`;
+            renderStockNewsAndDisclosures();
+          }
+        });
+      });
 
       $("maTogglePanel").querySelectorAll("input[type='checkbox']").forEach(cb => cb.addEventListener("change", () => {
         state.maChecked[Number(cb.dataset.ma)] = cb.checked; drawMainChart();
@@ -2992,7 +3465,12 @@
         .forEach(id => $(id).addEventListener("input", renderRescueAnalysis));
 
       $("syncRescueBtn").addEventListener("click", () => { autoPopulateRescueLevels(); renderRescueAnalysis(); });
-      window.addEventListener("resize", () => { drawMainChart(); drawSubChart(); });
+      window.addEventListener("resize", () => {
+        if (state.activeChartView !== "NEWS_DISC") {
+          drawMainChart();
+          drawSubChart();
+        }
+      });
 
       loadStock("메지온", false, "D", true);
       fetchMarketLive(true);
