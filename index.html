@@ -1845,164 +1845,127 @@
       return buckets;
     }
 
-    // 피보나치 비율(2파 되돌림 0.382~0.786, 3파 확장 1.272~1.618 등) + 파동·조정·후속 상승 판별
+    // 엘리어트 파동 분석: 실제 스윙 고점·저점, 가격 비율, 봉 수와 경과 기간을 함께 검증
     function evaluateFibonacciElliott(slice, mode = "AUTO") {
-      const n = slice.length;
+      const n = slice?.length || 0;
       const lastIdx = n - 1;
-      const lastBar = slice[lastIdx];
-      const prevBar = slice[Math.max(0, lastIdx - 1)];
-      const lastClose = lastBar.close;
+      const lastClose = n ? slice[lastIdx].close : 0;
+      const modeLabels = { AUTO: "자동 검증", IMPULSE_15: "1~5파 관점", ABC_CORR: "A-B-C 조정 관점", W2_B: "대파동 2파 관점", W3_2: "대파동 3파 관점", W1_START: "상승 1파 초입 관점" };
+      const modeHint = mode && mode !== "AUTO" ? `선택한 분석 관점: ${modeLabels[mode] || mode}. 이 선택은 파동을 강제로 확정하지 않으며, 아래 규칙 검증 결과가 우선합니다. ` : "";
+      if (n < 18) return {
+        code: "WAVE_WAIT", boxClass: "mode-watch", badgeText: "분석 데이터 부족", badgeCls: "amber",
+        headline: "파동 판별 대기", rationale: "파동의 시작·끝과 기간을 비교하려면 더 긴 가격 데이터가 필요합니다.",
+        keyLevelText: "최소 18개 이상의 봉 권장", zone: null, pathPts: [], timingText: "기간 분석 보류", validationText: "데이터 부족"
+      };
 
-      const idx0 = 0;
-      const p0 = slice[idx0].low;
+      const dates = slice.map((d, i) => {
+        const t = d.date ? Date.parse(d.date) : NaN;
+        return Number.isFinite(t) ? t : i * 86400000;
+      });
+      const elapsedDays = (a, b) => Math.max(1, Math.round(Math.abs(dates[b] - dates[a]) / 86400000));
+      const barsBetween = (a, b) => Math.max(1, b - a);
 
-      const i1 = Math.max(1, Math.min(lastIdx - 4, Math.round(n * 0.16)));
-      const p1 = slice[i1].high;
-      const w1Len = Math.max(1, p1 - p0);
-
-      // 2파: 1파 상승분의 피보나치 되돌림(0.382~0.786 부근)을 반영한 눌림 저점
-      const i2 = Math.max(i1 + 1, Math.min(lastIdx - 3, Math.round(n * 0.30)));
-      const rawLow2 = Math.min(...slice.slice(i1, i2 + 1).map(d => d.low));
-      const p2 = Math.max(p0 * 1.005, Math.min(p1 * 0.96, rawLow2));
-      const fib2Ret = ((p1 - p2) / w1Len).toFixed(2);
-
-      // 3파: 1파 대비 피보나치 확장(1.272~1.618 이상) 반영한 긴 상승 고점
-      const i3 = Math.max(i2 + 1, Math.min(lastIdx - 2, Math.round(n * 0.56)));
-      const rawHigh3 = Math.max(...slice.slice(i2, i3 + 1).map(d => d.high));
-      const fib3Target = p2 + w1Len * 1.382;
-      const p3 = Math.max(rawHigh3, fib3Target * 0.92, p1 * 1.05);
-      const fib3Ext = ((p3 - p2) / w1Len).toFixed(2);
-
-      // 4파: 3파 상승분의 피보나치 되돌림(0.236~0.50), 1파 고점(p1) 위 지지 유지
-      const i4 = Math.max(i3 + 1, Math.min(lastIdx - 1, Math.round(n * 0.70)));
-      const rawLow4 = Math.min(...slice.slice(i3, i4 + 1).map(d => d.low));
-      const p4 = Math.max(p1 * 1.01, Math.min(p3 * 0.97, rawLow4));
-
-      // 5파: 4파 저점 위 고점 형성
-      const i5 = Math.max(i4 + 1, Math.min(lastIdx, Math.round(n * 0.80)));
-      const p5 = Math.max(p4 * 1.03, slice[i5].high);
-
-      // A-B-C 조정 및 새 상승 1파·2파 흐름
-      const iA = Math.max(i5, Math.min(lastIdx - 1, Math.round(n * 0.88)));
-      const pA = Math.min(slice[iA].low, lastClose);
-      const iB = Math.max(iA, Math.min(lastIdx, Math.round(n * 0.94)));
-      const pB = Math.max(slice[iB].high, pA * 1.02);
-
-      const isPost5Pullback = lastClose < p5 * 0.985 && lastClose >= p4 * 0.98;
-      const isStrongWave3 = p3 > p1 && Number(fib3Ext) >= 1.15 && lastClose >= p2;
-      const isReboundingNow = lastClose > prevBar.close;
-
-      let chosen = mode;
-      if (mode === "AUTO") {
-        if (isPost5Pullback) chosen = "ABC_CORR";
-        else if (isStrongWave3 && lastClose < p3 * 0.99) chosen = "W3_2";
-        else if (isReboundingNow) chosen = "W1_START";
-        else chosen = "IMPULSE_15";
+      // 국지 고점·저점 후보를 찾고, 작은 흔들림은 ATR/가격 변동 기준으로 제거한다.
+      const pivotsRaw = [];
+      const radius = Math.max(2, Math.min(5, Math.round(n / 70)));
+      for (let i = radius; i < n - radius; i++) {
+        let isHigh = true, isLow = true;
+        for (let j = i - radius; j <= i + radius; j++) {
+          if (j === i) continue;
+          if (slice[j].high >= slice[i].high) isHigh = false;
+          if (slice[j].low <= slice[i].low) isLow = false;
+        }
+        if (isHigh) pivotsRaw.push({ idx: i, price: slice[i].high, type: "H" });
+        if (isLow) pivotsRaw.push({ idx: i, price: slice[i].low, type: "L" });
+      }
+      pivotsRaw.sort((a, b) => a.idx - b.idx);
+      const avgRange = slice.slice(-Math.min(30, n)).reduce((v, d) => v + ((d.high - d.low) / Math.max(1, d.close)), 0) / Math.min(30, n);
+      const minSwingPct = Math.max(0.018, Math.min(0.055, avgRange * 2.2));
+      const pivots = [];
+      for (const pt of pivotsRaw) {
+        const prev = pivots[pivots.length - 1];
+        if (!prev) { pivots.push(pt); continue; }
+        if (prev.type === pt.type) {
+          if ((pt.type === "H" && pt.price > prev.price) || (pt.type === "L" && pt.price < prev.price)) pivots[pivots.length - 1] = pt;
+          continue;
+        }
+        const swing = Math.abs(pt.price - prev.price) / Math.max(1, prev.price);
+        if (swing >= minSwingPct) pivots.push(pt);
       }
 
-      if (chosen === "IMPULSE_15") {
+      const fmtPct = v => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+      const makePath = pts => pts.map((p, i) => ({ sliceIdx: p.idx, price: p.price, label: p.label || String(i) }));
+      const latest = pivots.slice(-6);
+      let candidate = null;
+      if (latest.length === 6 && latest.every((p, i) => i === 0 || p.type !== latest[i - 1].type)) {
+        const [p0, p1, p2, p3, p4, p5] = latest;
+        const up = p0.type === "L" && p1.type === "H" && p2.type === "L" && p3.type === "H" && p4.type === "L" && p5.type === "H";
+        const down = p0.type === "H" && p1.type === "L" && p2.type === "H" && p3.type === "L" && p4.type === "H" && p5.type === "L";
+        if (up || down) {
+          const sign = up ? 1 : -1;
+          const w1 = Math.abs(p1.price - p0.price), w3 = Math.abs(p3.price - p2.price), w5 = Math.abs(p5.price - p4.price);
+          const retr2 = Math.abs(p1.price - p2.price) / Math.max(1, w1);
+          const retr4 = Math.abs(p3.price - p4.price) / Math.max(1, w3);
+          const ext3 = w3 / Math.max(1, w1), ext5 = w5 / Math.max(1, w1);
+          const dur = [barsBetween(p0.idx,p1.idx), barsBetween(p1.idx,p2.idx), barsBetween(p2.idx,p3.idx), barsBetween(p3.idx,p4.idx), barsBetween(p4.idx,p5.idx)];
+          const calDur = [elapsedDays(p0.idx,p1.idx), elapsedDays(p1.idx,p2.idx), elapsedDays(p2.idx,p3.idx), elapsedDays(p3.idx,p4.idx), elapsedDays(p4.idx,p5.idx)];
+          const wave2Invalid = up ? p2.price <= p0.price : p2.price >= p0.price;
+          const wave3Shortest = w3 < Math.min(w1, w5);
+          const wave4Overlap = up ? p4.price < p1.price : p4.price > p1.price;
+          const wave1Duration = dur[0], wave3Duration = dur[2], wave5Duration = dur[4];
+          const fifthLong = w5 > w1 * 2.618 || dur[4] > Math.max(dur[0], dur[2]) * 2.2;
+          const fifthTimeShort = dur[4] < Math.max(1, Math.min(dur[0], dur[2]) * 0.22);
+          const contracting = (up ? p1.price > p3.price && p3.price > p5.price : p1.price < p3.price && p3.price < p5.price) &&
+            (up ? p0.price < p2.price && p2.price < p4.price : p0.price > p2.price && p2.price > p4.price);
+          const overlap = wave4Overlap;
+          const diagonal = overlap || contracting;
+          const hardRules = [];
+          const softWarnings = [];
+          if (wave2Invalid) hardRules.push("2파가 1파 시작점을 침범해 일반 충격파 규칙 위반");
+          if (wave3Shortest) hardRules.push("3파가 1·3·5파 중 가장 짧아 규칙 위반");
+          if (wave4Overlap && !diagonal) hardRules.push("4파와 1파 가격 영역 중첩");
+          if (fifthLong) softWarnings.push("5파 길이 또는 진행 봉 수가 과도할 가능성");
+          if (fifthTimeShort) softWarnings.push("5파 진행 기간이 지나치게 짧을 가능성");
+          const rules = hardRules.concat(softWarnings);
+          const validImpulse = hardRules.length === 0;
+          const type = diagonal ? (overlap ? "다이아고날 의심(4파 중첩)" : "수렴 다이아고날 후보") : "일반 충격파 후보";
+          const labels = up ? ["0", "1파", "2파", "3파", "4파", "5파"] : ["0", "1파", "2파", "3파", "4파", "5파"];
+          candidate = { points: latest.map((p,i)=>({...p,label:labels[i]})), up, sign, w1,w3,w5,retr2,retr4,ext3,ext5,dur,calDur,rules,hardRules,softWarnings,validImpulse,diagonal,type,fifthLong,fifthTimeShort,
+            start: p0, end: p5, wave4Overlap, contracting };
+        }
+      }
+
+      if (candidate) {
+        const c = candidate;
+        const score = Math.max(0, 100 - c.hardRules.length * 25 - c.softWarnings.length * 8 - (c.retr2 < 0.236 || c.retr2 > 0.886 ? 10 : 0) - (c.ext3 < 1.0 ? 8 : 0));
+        const isEnding = c.diagonal && (c.fifthLong || c.fifthTimeShort || c.end.idx >= lastIdx - radius - 2);
+        const warnings = c.hardRules.length ? c.hardRules.join(" · ") : "핵심 충격파 규칙 위반 없음";
+        const softText = c.softWarnings.length ? ` 보조 경고: ${c.softWarnings.join(" · ")}.` : "";
+        const timeSummary = `1파 ${c.dur[0]}봉/${c.calDur[0]}일 · 2파 ${c.dur[1]}봉/${c.calDur[1]}일 · 3파 ${c.dur[2]}봉/${c.calDur[2]}일 · 4파 ${c.dur[3]}봉/${c.calDur[3]}일 · 5파 ${c.dur[4]}봉/${c.calDur[4]}일`;
+        const fifthRatio = c.w5 / Math.max(1,c.w1);
+        const headline = `${c.type} · ${c.up ? "상승" : "하락"} 1~5파 구조 ${c.validImpulse ? "규칙 검토 통과" : "규칙 위반 발견"}`;
+        const rationale = `${modeHint}스윙 고점·저점 6개를 연결해 파동 후보를 구성했습니다. 2파 되돌림 ${c.retr2.toFixed(2)}배, 3파 확장 ${c.ext3.toFixed(2)}배, 4파 되돌림 ${c.retr4.toFixed(2)}배, 5파/1파 길이 ${fifthRatio.toFixed(2)}배입니다. 5파가 길다는 이유만으로 무조건 무효 처리하지 않고 가격 길이와 진행 기간을 함께 경고합니다.`;
         return {
-          code: "IMPULSE_15",
-          boxClass: "",
-          badgeText: `1~5파 구조 · 2파 되돌림 ${fib2Ret} · 3파 확장 ${fib3Ext}배`,
-          badgeCls: "purple",
-          headline: `피보나치 비율 기반 1~5파 충격파 구조 (2파 되돌림 ${fib2Ret} · 3파 확장 ${fib3Ext}배)`,
-          rationale: `1파 상승폭(${fmtPrice(w1Len)}) 대비 2파 눌림은 ${fib2Ret} 비율로 방어되었고, 3파는 1파 대비 ${fib3Ext}배 확장 구간을 형성했습니다. 4파가 1파 고점(${fmtPrice(p1)})을 지키며 5파 고점(${fmtPrice(p5)})을 향하거나 마무리하는 구조입니다.`,
-          keyLevelText: `1파 고점 지지 ${fmtPrice(p1)} · 3파 고점 ${fmtPrice(p3)} · 5파 기준 ${fmtPrice(p5)}`,
-          zone: { startIdx: i4, endIdx: Math.min(lastIdx, i5 + 2), low: p4 * 0.992, high: Math.max(p5, p3) * 1.015, label: "4~5파 피보나치 구간" },
-          pathPts: [
-            { sliceIdx: idx0, price: p0, label: "0" },
-            { sliceIdx: i1, price: p1, label: "1파" },
-            { sliceIdx: i2, price: p2, label: `2파(${fib2Ret})` },
-            { sliceIdx: i3, price: p3, label: `3파(${fib3Ext}x)` },
-            { sliceIdx: i4, price: p4, label: "4파" },
-            { sliceIdx: i5, price: p5, label: "5파" }
-          ]
+          code: c.diagonal ? "DIAGONAL" : "IMPULSE_15", boxClass: c.hardRules.length || c.softWarnings.length ? "mode-warning" : "", badgeText: `${c.type} · 신뢰 점수 ${score}/100`, badgeCls: c.hardRules.length || c.softWarnings.length ? "amber" : "purple",
+          headline, rationale,
+          keyLevelText: `1파 시작 ${fmtPrice(c.start.price)} · 2파 끝 ${fmtPrice(c.points[2].price)} · 3파 끝 ${fmtPrice(c.points[3].price)} · 5파 끝 ${fmtPrice(c.end.price)}`,
+          zone: { startIdx: c.points[4].idx, endIdx: lastIdx, low: Math.min(c.points[4].price,lastClose)*0.99, high: Math.max(c.points[5].price,lastClose)*1.01, label: c.diagonal ? "다이아고날 후보" : "5파 검토 구간" },
+          pathPts: makePath(c.points), timingText: timeSummary,
+          validationText: `핵심 규칙: ${warnings}.${softText} 5파 길이 ${fifthRatio.toFixed(2)}배 · 5파 기간 ${c.dur[4]}봉/${c.calDur[4]}일. 5파 길이·기간 경고는 참고 기준이며 단독 무효 조건은 아닙니다.`,
+          alternativeText: c.diagonal ? "다이아고날은 1·3·5파 및 2·4파의 내부 3파 구조와 추세선 수렴 여부까지 확인해야 확정할 수 있습니다. 현재 표시는 가격 중첩·수렴 모양에 따른 후보이며 확정 판정이 아닙니다." : "대안 해석: 마지막 스윙이 확정되지 않았다면 파동 번호가 바뀔 수 있습니다."
         };
       }
 
-      if (chosen === "ABC_CORR") {
-        const next1Idx = lastIdx;
-        const next1Price = lastClose;
-        return {
-          code: "ABC_CORR",
-          boxClass: "mode-watch",
-          badgeText: "A-B-C 조정 후 새 상승 1파 전환 점검",
-          badgeCls: "amber",
-          headline: "5파 이후 A-B-C 조정 국면 및 새로운 큰 상승 1파 전환 점검",
-          rationale: `5파 고점(${fmtPrice(p5)}) 이후 조정 파동(a: ${fmtPrice(pA)}, b: ${fmtPrice(pB)})을 거치며 하락 압력이 둔화되는 구간입니다. 조정 저점(${fmtPrice(pA)})을 지키며 반등이 이어지면 새로운 상승 1파·2파 흐름으로 연결될 수 있습니다.`,
-          keyLevelText: `조정 저점 지지 ${fmtPrice(pA)} · b파 반등 고점 ${fmtPrice(pB)}`,
-          zone: { startIdx: i5, endIdx: next1Idx, low: pA * 0.99, high: Math.max(pB, p5), label: "A-B-C 조정 → 새 1파 후보" },
-          pathPts: [
-            { sliceIdx: i4, price: p4, label: "4파" },
-            { sliceIdx: i5, price: p5, label: "5파" },
-            { sliceIdx: iA, price: pA, label: "a조정" },
-            { sliceIdx: iB, price: pB, label: "b반등" },
-            { sliceIdx: next1Idx, price: next1Price, label: "새1파 후보" }
-          ]
-        };
-      }
-
-      if (chosen === "W2_B") {
-        const bIdx = lastIdx;
-        const bPrice = lastClose;
-        return {
-          code: "W2_B",
-          boxClass: "mode-watch",
-          badgeText: `대파동 2파 · 소파동 b파 반등 (되돌림 ${fib2Ret})`,
-          badgeCls: "amber",
-          headline: "대파동 2파 조정 속 소파동 b파 반등 구간",
-          rationale: `1파 고점(${fmtPrice(p1)})과 2파 되돌림 비율(${fib2Ret})을 기준으로 반등이 나오는 b파 성격 구간입니다. b파 반등 뒤 직전 고점 돌파 실패 시 재차 눌림(c파) 여부를 함께 점검해야 합니다.`,
-          keyLevelText: `하단 지지 ${fmtPrice(p2)} · 상단 저항 ${fmtPrice(p1)}`,
-          zone: { startIdx: i2, endIdx: bIdx, low: p2 * 0.992, high: Math.max(p1, bPrice), label: "소파동 b파 반등 후보" },
-          pathPts: [
-            { sliceIdx: idx0, price: p0, label: "1파 시작" },
-            { sliceIdx: i1, price: p1, label: "1파 고점" },
-            { sliceIdx: i2, price: p2, label: "a파 저점" },
-            { sliceIdx: bIdx, price: bPrice, label: "소파동 b파" }
-          ]
-        };
-      }
-
-      if (chosen === "W3_2") {
-        const subPullIdx = Math.max(i3 + 1, Math.min(lastIdx - 1, Math.round((i3 + lastIdx) * 0.55)));
-        const subPullPrice = Math.max(p1 * 1.01, slice[subPullIdx].low);
-        return {
-          code: "W3_2",
-          boxClass: "",
-          badgeText: `대파동 3파(${fib3Ext}배) · 소파동 2파 눌림`,
-          badgeCls: "purple",
-          headline: `대파동 3파 확장(${fib3Ext}배) 진행 중 소파동 2파 눌림목 후보`,
-          rationale: `1파 대비 3파 확장 비율(${fib3Ext}배)이 살아 있는 상승 추세 중 단기 숨고르기가 나오는 자리입니다. 핵심 지지선(${fmtPrice(subPullPrice)})을 지키면 추세 상단 재도전 여력이 유리합니다.`,
-          keyLevelText: `소파동 2파 지지 ${fmtPrice(subPullPrice)} · 3파 고점 ${fmtPrice(p3)}`,
-          zone: { startIdx: subPullIdx, endIdx: lastIdx, low: subPullPrice * 0.992, high: Math.max(p3, lastClose * 1.02), label: "소파동 2파 눌림 후보" },
-          pathPts: [
-            { sliceIdx: idx0, price: p0, label: "0" },
-            { sliceIdx: i1, price: p1, label: "1파" },
-            { sliceIdx: i2, price: p2, label: `2파(${fib2Ret})` },
-            { sliceIdx: i3, price: p3, label: `3파(${fib3Ext}x)` },
-            { sliceIdx: subPullIdx, price: subPullPrice, label: "소파동2파" },
-            { sliceIdx: lastIdx, price: lastClose, label: "3파 진행" }
-          ]
-        };
-      }
-
-      // W1_START: 조정 마무리 후 새 상승 1파 초입 후보
-      const baseLowIdx = Math.max(0, lastIdx - 6);
-      const baseLowPrice = Math.min(...slice.slice(baseLowIdx, lastIdx + 1).map(d => d.low));
+      const tail = pivots.slice(-4);
+      const pathPts = tail.map((p,i)=>({sliceIdx:p.idx,price:p.price,label:p.type === "H" ? `고점 후보 ${i+1}` : `저점 후보 ${i+1}`}));
+      const latestPivot = pivots[pivots.length-1];
       return {
-        code: "W1_START",
-        boxClass: "mode-rebound",
-        badgeText: "조정 마무리 · 상승 1파 초입 후보",
-        badgeCls: "mint",
-        headline: "조정 마무리 후 새로운 상승 1파 초입 후보 구간",
-        rationale: `단기 저점(${fmtPrice(baseLowPrice)}) 방어 뒤 직전 봉 대비 반등 흐름이 나타나는 구간입니다. 저점 이탈 여부를 기준으로 삼고, 추세 전환 안착 시 이어지는 2파 눌림·3파 확장으로 연결되는지 확인하세요.`,
-        keyLevelText: `1파 초입 저점 지지 ${fmtPrice(baseLowPrice)} · 1차 돌파 목표 ${fmtPrice(Math.max(p1, lastClose * 1.05))}`,
-        zone: { startIdx: baseLowIdx, endIdx: lastIdx, low: baseLowPrice * 0.992, high: Math.max(lastClose * 1.04, p1 * 0.98), label: "상승 1파 초입 후보" },
-        pathPts: [
-          { sliceIdx: baseLowIdx, price: baseLowPrice, label: "조정 저점" },
-          { sliceIdx: lastIdx, price: lastClose, label: "상승 1파 초입" }
-        ]
+        code: "WAVE_WAIT", boxClass: "mode-watch", badgeText: "파동 구조 미확정 · 대안 카운트 필요", badgeCls: "amber",
+        headline: "현재 구간은 명확한 1~5파 구조로 확정하기 어려움",
+        rationale: `${modeHint}가격 스윙 ${pivots.length}개를 추출했지만 최근 6개 피벗이 충격파의 교대 구조를 충족하지 않습니다. 억지로 1~5파를 부여하지 않고 미확정으로 표시합니다.`,
+        keyLevelText: latestPivot ? `최근 스윙 기준 ${fmtPrice(latestPivot.price)}` : "스윙 기준 미확정",
+        zone: null, pathPts, timingText: "파동 구조 확정 전 기간 비율 산출 보류", validationText: `피벗 ${pivots.length}개 · 최소 스윙 필터 ${(minSwingPct*100).toFixed(1)}%`,
+        alternativeText: "대안 해석: 지그재그·플랫·삼각수렴 등 조정파동일 수 있으며, 더 큰 시간 단위의 차트 확인이 필요합니다."
       };
     }
 
@@ -2017,6 +1980,9 @@
           <span class="badge ${info.badgeCls}">${info.badgeText}</span>
         </div>
         <div>${info.rationale}</div>
+        ${info.timingText ? `<div style="margin-top:6px;">⏱️ <strong>파동 기간:</strong> ${info.timingText}</div>` : ""}
+        ${info.validationText ? `<div style="margin-top:5px;">🧪 <strong>규칙·과도 여부:</strong> ${info.validationText}</div>` : ""}
+        ${info.alternativeText ? `<div style="margin-top:5px;">🔀 <strong>대안 카운트:</strong> ${info.alternativeText}</div>` : ""}
         <div style="margin-top:6px; font-weight:800;">📌 핵심 가격 기준: <span class="num-u">${info.keyLevelText}</span></div>
       `;
     }
@@ -2151,14 +2117,16 @@
           W3_2: "rgba(124, 58, 237, 0.13)",
           W1_START: "rgba(16, 185, 129, 0.15)",
           ABC_CORR: "rgba(245, 158, 11, 0.14)",
-          IMPULSE_15: "rgba(124, 58, 237, 0.12)"
+          IMPULSE_15: "rgba(124, 58, 237, 0.12)",
+          DIAGONAL: "rgba(14, 165, 233, 0.14)"
         };
         const strokeMap = {
           W2_B: "#d97706",
           W3_2: "#7c3aed",
           W1_START: "#059669",
           ABC_CORR: "#b45309",
-          IMPULSE_15: "#6d28d9"
+          IMPULSE_15: "#6d28d9",
+          DIAGONAL: "#0284c7"
         };
 
         ctx.fillStyle = fillMap[info.code] || "rgba(124, 58, 237, 0.12)";
@@ -2186,7 +2154,7 @@
       }
 
       if (state.feats.subStructure && Array.isArray(info.pathPts) && info.pathPts.length >= 2) {
-        const lineCol = info.code === "W1_START" ? "#059669" : info.code === "ABC_CORR" ? "#b45309" : "#6d28d9";
+        const lineCol = info.code === "W1_START" ? "#059669" : info.code === "ABC_CORR" ? "#b45309" : info.code === "DIAGONAL" ? "#0284c7" : "#6d28d9";
         ctx.strokeStyle = lineCol;
         ctx.lineWidth = 2.4;
         ctx.beginPath();
