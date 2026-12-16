@@ -977,6 +977,54 @@
       position: fixed; pointer-events: none; background: rgba(15, 23, 42, 0.95);
       color: #f8fafc; padding: 8px 11px; border-radius: 10px; font-size: 0.78rem; z-index: 80; display: none;
     }
+
+    /* ===== 종목 뉴스·공시·토론 링크 ===== */
+    .stock-links-box {
+      margin-top: 10px; padding: 11px 13px; border-radius: 13px;
+      background: #f0f9ff; border: 1.5px solid #7dd3fc;
+    }
+    .stock-links-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .stock-link-btn {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      padding: 9px 14px; border-radius: 11px; font-weight: 900; font-size: 0.84rem;
+      background: #ffffff; color: #0c4a6e; border: 1.5px solid #38bdf8;
+    }
+    .stock-link-btn.news { border-color: #38bdf8; }
+    .stock-link-btn.disc { border-color: #f59e0b; color: #78350f; background: #fffbeb; }
+    .stock-link-btn.talk { border-color: #22c55e; color: #14532d; background: #f0fdf4; }
+    .stock-link-btn:active { transform: scale(0.97); }
+
+    /* ===== 모바일 차트 보기 개선 ===== */
+    canvas { touch-action: pan-y; }
+    @media (max-width: 640px) {
+      .chart-box { height: 540px; }
+      .subchart-box { height: 110px; }
+      .chart-meta { flex-direction: column; gap: 3px; font-size: 0.74rem; }
+      .stock-link-btn { flex: 1 1 45%; justify-content: center; }
+    }
+
+
+    /* ===== 종목 링크: 종목명 아래 한 줄로 컴팩트하게 ===== */
+    .stock-links-box { margin: 2px 0 10px; padding: 0; background: transparent; border: none; }
+    .stock-links-row { margin-top: 0; gap: 6px; align-items: center; }
+    .stock-links-hint { font-size: 0.72rem; color: #64748b; margin-top: 4px; }
+    .stock-links-label { font-weight: 900; font-size: 0.8rem; color: #0c4a6e; margin-right: 2px; }
+    .stock-links-box .stock-link-btn { padding: 6px 11px; font-size: 0.78rem; border-radius: 999px; }
+    @media (max-width: 640px) { .stock-links-box .stock-link-btn { flex: 1 1 auto; padding: 7px 10px; } }
+
+    /* ===== 주봉·월봉 간단 분석 ===== */
+    .htf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 820px) { .htf-grid { grid-template-columns: 1fr; } }
+    .htf-card { background: #fff; border: 1.5px solid #c4b5fd; border-radius: 13px; padding: 12px 14px; font-size: 0.84rem; }
+    .htf-card ul { margin: 6px 0 0 16px; padding: 0; }
+    .htf-card li { margin-bottom: 3px; }
+    .htf-verdict { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #f5f3ff; border: 1px solid #ddd6fe; font-weight: 800; }
+    .htf-combined { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #93c5fd; font-size: 0.86rem; font-weight: 800; }
+
+    /* ===== 다이아고날 해석 박스 ===== */
+    .diag-box { margin-top: 8px; padding: 10px 12px; border-radius: 11px; background: #f0f9ff; border: 1.5px solid #38bdf8; font-size: 0.84rem; }
+    .diag-box .dg-row { margin-top: 4px; }
+
   </style>
 </head>
 <body>
@@ -1011,7 +1059,7 @@
             <button type="button" data-stab="ALL">전체·정례 체크</button>
           </div>
         </div>
-        <span style="font-size:0.75rem; color:var(--muted); font-weight:800;" id="scheduleRangeHint">이번주 발표 일정 필터링 중</span>
+        <span style="font-size:0.75rem; color:var(--muted); font-weight:800;" id="scheduleRangeHint">발표 예정일 (한국시간)</span>
       </div>
       <div class="upcoming-events-strip" id="upcomingEventsStrip"></div>
     </div>
@@ -1029,6 +1077,7 @@
         <a class="toc-link" data-sec="sec-sector" href="#sec-sector"><span>2. 🔄 전섹터 순환매 & 4종목</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-rec" href="#sec-rec"><span>3. ⭐ 오늘/주간/월간추천 & 조건</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-chart" href="#sec-chart"><span>4. 📊 일/주/월봉 · 파동 & 다이버전스</span><span>→</span></a>
+        <a class="toc-link" data-sec="sec-htf" href="#sec-htf"><span>4-1. 🗓️ 주봉·월봉 간단 분석</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-ind10" href="#sec-ind10"><span>4-2. 📐 10개 지표 종합의견·수치</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-supply" href="#sec-supply"><span>5. 🚨 수급·변동 주의단서</span><span>→</span></a>
         <a class="toc-link" data-sec="sec-rescue" href="#sec-rescue"><span>6. 🛟 물린주식탈출 & 예상시간</span><span>→</span></a>
@@ -1201,20 +1250,14 @@
           </div>
         </div>
 
+        <div class="stock-links-box" id="stockLinksBox"></div>
+
         <div class="forecast-strip" id="forecastPriceStrip"></div>
 
         <div class="wave-control-panel">
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <span>🌊 피보나치 엘리어트 파동·국면 분석:</span>
+            <span>🌊 피보나치 엘리어트 파동·국면 자동 분석:</span>
             <button type="button" id="waveAnalyzeBtn" class="primary">🌊 엘리어트 파동·국면 분석 보기</button>
-            <div class="seg" id="waveModeGroup">
-              <button data-wmode="AUTO" class="active">자동 파동·국면</button>
-              <button data-wmode="IMPULSE_15">1~5파·피보나치</button>
-              <button data-wmode="ABC_CORR">A-B-C 조정·재상승</button>
-              <button data-wmode="W2_B">대파동2파·소파동b파</button>
-              <button data-wmode="W3_2">대파동3파·소파동2파</button>
-              <button data-wmode="W1_START">상승1파 초입</button>
-            </div>
           </div>
           <span class="badge purple" id="waveRegimeBadge">파동 판별 중</span>
         </div>
@@ -1279,6 +1322,16 @@
         </div>
 
         <div class="issue-box" id="stockIssueBox"></div>
+      </section>
+
+      <!-- 4-1. 주봉·월봉 간단 분석 -->
+      <section class="card tone-ind" id="sec-htf">
+        <div class="card-head">
+          <h2 class="card-title">🗓️ 4-1. 주봉 · 월봉 한눈에 분석 <span class="badge purple" id="htfBadge">분석 대기</span></h2>
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:800;">큰 흐름을 먼저 보고 일봉 타이밍을 잡으세요</span>
+        </div>
+        <div class="htf-grid" id="htfGrid"></div>
+        <div class="htf-combined" id="htfCombined"></div>
       </section>
 
       <!-- 4-2. 전문가 10개 보조지표 -->
@@ -1385,7 +1438,7 @@
         term: "PPI (생산자물가지수)",
         aliases: ["ppi", "생산자물가", "도매물가"],
         desc: "기업이 생산 단계에서 출하하는 재화·서비스 가격 변동을 측정하며 향후 소비자물가(CPI)의 선행 신호로 봅니다.",
-        highCase: "예상 상회 → 기업 원가·마진 압박 및 인플레 재가속 우려, 금리 인하 기대 후퇴 가능",
+        highCase: "예상 상회 → 기업 원가·마진 압박 및 인플레 재가속 우려, 추가 긴축(인상) 기대 강화 가능",
         lowCase: "예상 하회·둔화 → 공급측 물가 압력 완화, 디스인플레 지속 시그널로 해석",
         flowTip: "CPI 발표 전후로 이어질 물가 흐름을 미리 가늠하는 지표입니다."
       },
@@ -1403,8 +1456,8 @@
         term: "소매판매 (Retail Sales)",
         aliases: ["소매판매", "소비", "retail sales", "내수"],
         desc: "미국 경제의 큰 축인 가계 소비 지출의 실제 흐름을 보여주는 핵심 경기 지표입니다.",
-        highCase: "예상 상회 → 탄탄한 소비 확인, 경기 연착륙 지지하나 과열 시 금리 인하 기대 둔화 가능",
-        lowCase: "예상 하회 → 소비 둔화 신호, 경기 냉각 우려와 금리 인하 기대 사이의 힘겨루기 발생",
+        highCase: "예상 상회 → 탄탄한 소비 확인, 경기에는 긍정적이나 물가가 높은 국면에서는 긴축 지속 근거가 될 수 있음",
+        lowCase: "예상 하회 → 소비 둔화 신호, 경기 냉각 우려와 물가 부담 완화 기대가 맞서며 힘겨루기 발생",
         flowTip: "자동차·휘발유를 제외한 근원 소매판매 흐름을 함께 살펴봅니다."
       },
       {
@@ -1421,8 +1474,8 @@
         term: "비농업 고용지표 (NFP)",
         aliases: ["nfp", "고용", "실업률", "비농업"],
         desc: "미국 노동부가 발표하는 고용·임금·실업률 지표로 경기 과열 또는 둔화 속도를 보여줍니다.",
-        highCase: "고용·임금 예상 초과 → 경기 탄탄하나 금리 인하 기대 후퇴 가능, '좋은 소식이 증시에 악재'로 작용할 수 있음",
-        lowCase: "고용 둔화 확인 → 경기 경착륙 우려가 크지 않다면 금리 인하 기대 강화로 증시에 긍정적 해석 가능",
+        highCase: "고용·임금 예상 초과 → 경기 탄탄하나 추가 인상·긴축 장기화 기대 강화 가능, '좋은 소식이 증시에 악재'로 작용할 수 있음",
+        lowCase: "고용 둔화 확인 → 경기 경착륙 우려가 크지 않다면 인상 부담 완화로 증시에 긍정적 해석 가능(너무 급격한 둔화는 침체 우려로 부정적)",
         flowTip: "실업률 변화와 시간당 평균 임금 상승률을 함께 봅니다."
       },
       {
@@ -1437,10 +1490,10 @@
       {
         key: "fomc",
         term: "FOMC (연방공개시장위원회)",
-        aliases: ["fomc", "금리", "연준", "fed", "파월", "점도표"],
+        aliases: ["fomc", "금리", "연준", "fed", "파월", "워시", "점도표"],
         desc: "미국 기준금리와 통화정책 기조를 결정하는 정례 회의입니다.",
-        highCase: "예상보다 매파적(금리 인하 지연·동결 장기화 시사) → 국채금리·달러 강세 압력, 성장주·기술주 단기 변동성 확대 가능",
-        lowCase: "예상보다 비둘기파적(인하 기대 유지·유동성 완화 시사) → 금리 부담 완화, 성장주·중소형주·반등 흐름 유리",
+        highCase: "예상보다 매파적(추가 인상·긴축 장기화 시사) → 국채금리·달러 강세 압력, 성장주·기술주 단기 변동성 확대 가능",
+        lowCase: "예상보다 비둘기파적(인상 속도 조절·완화 시사) → 금리 부담 완화, 성장주·중소형주·반등 흐름 유리",
         flowTip: "발표 직후 단기 급등락(휩소)이 잦으므로 장중/익일 개장 초반 수급 안착 여부를 확인하고 대응합니다."
       },
       {
@@ -1448,8 +1501,8 @@
         term: "PCE 물가 (개인소비지출)",
         aliases: ["pce", "근원 pce", "소비지출", "물가"],
         desc: "가계의 실제 소비 지출을 반영하는 물가지표로, 연준이 가장 선호하는 인플레이션 참고 지표 중 하나입니다.",
-        highCase: "전월·전년치 대비 예상 상회 → 인플레 끈적함 부각, 금리 인하 속도 둔화 우려 및 지수 상단 저항 가능",
-        lowCase: "예상 하회 또는 둔화 → 디스인플레 확인, 금리 하락 기대와 함께 위험자산·반도체·성장주 우호적 흐름 기대",
+        highCase: "전월·전년치 대비 예상 상회 → 인플레 끈적함 부각, 추가 인상 기대 강화 및 지수 상단 저항 가능",
+        lowCase: "예상 하회 또는 둔화 → 디스인플레 확인, 인상 부담 완화 기대와 함께 위험자산·반도체·성장주 우호적 흐름 기대",
         flowTip: "근원(Core) 항목의 전월비(MoM) 추세가 시장 민감도가 높습니다."
       },
       {
@@ -1713,28 +1766,61 @@
       });
     }
 
+    /* ======================================================================
+       📅 주요 발표 예정일 (한국시간). 공식 발표일 기준 2026.12.15 확인.
+       일정이 지나면 자동으로 빠지고, 새 일정은 아래 배열에 추가하세요.
+       imp: 3=중대 / 2=주요 / 1=참고
+       ====================================================================== */
+    const EVENT_CALENDAR = [
+      { date: "2026-12-15", time: "22:30", short: "PPI(생산자물가)", title: "미국 11월 PPI 발표", imp: 2 },
+      { date: "2026-12-16", time: "22:30", short: "소매판매", title: "미국 11월 소매판매·산업생산 (23:45 S&P 12월 속보 PMI)", imp: 2 },
+      { date: "2026-12-17", time: "22:30", short: "실업수당청구", title: "미국 주간 신규 실업수당청구 (매주 목요일)", imp: 1 },
+      { date: "2026-12-18", time: "06:00 전후", short: "마이크론 실적", title: "마이크론 분기 실적 (미국 12/17 장 마감 후 → 국내 12/18 장 반영)", imp: 3 },
+      { date: "2026-12-18", time: "정오 전후", short: "BOJ 금리결정", title: "일본은행 금융정책결정회의(12/17~18)", imp: 3 },
+      { date: "2026-12-18", time: "미국 정규장", short: "쿼드러플 위칭", title: "미국 올해 마지막 선물·옵션 동시 만기일", imp: 2 },
+      { date: "2026-12-23", time: "22:30", short: "PCE 물가", title: "미국 11월 PCE 물가 + 3분기 GDP 확정치", imp: 3 },
+      { date: "2026-12-30", time: "장중", short: "연말 폐장일", title: "국내 증시 연말 마지막 거래일 (12/31 휴장·KRX 공지 확인 권장)", imp: 2 },
+      { date: "2026-12-31", time: "04:00", short: "FOMC 의사록", title: "12월 8~9일 FOMC 의사록 공개 (미국 12/30 14:00)", imp: 2 },
+      { date: "2027-01-08", time: "22:30", short: "NFP 고용보고서", title: "미국 12월 비농업 고용·실업률", imp: 3 },
+      { date: "2027-01-13", time: "22:30", short: "CPI 소비자물가", title: "미국 12월 CPI", imp: 3 },
+      { date: "2027-01-14", time: "22:30", short: "PPI(생산자물가)", title: "미국 12월 PPI", imp: 2 },
+      { date: "2027-01-28", time: "04:00", short: "FOMC 금리결정", title: "FOMC 1월 회의(1/26~27) 결정·의장 기자회견", imp: 3 },
+      { date: "2027-01-28", time: "22:30", short: "PCE 물가", title: "미국 12월 PCE 물가 + 4분기 GDP 속보치", imp: 3 }
+    ];
+    const WD_KO = ["일", "월", "화", "수", "목", "금", "토"];
+    function evDateObj(ev) { const [y, m, d] = ev.date.split("-").map(Number); return new Date(y, m - 1, d); }
+    function evDiffDays(ev) {
+      const t = new Date();
+      return Math.round((evDateObj(ev) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 86400000);
+    }
+    function evDday(ev) { const d = evDiffDays(ev); return d === 0 ? "오늘" : d === 1 ? "내일" : `D-${d}`; }
+    function evWhen(ev) { const d = evDateObj(ev); return `${d.getMonth() + 1}/${d.getDate()}(${WD_KO[d.getDay()]}) ${ev.time}`; }
+    function evKey(ev) { return ev.date + " " + (/^\d\d:\d\d/.test(ev.time) ? ev.time : "12:00"); }
+    function upcomingEvents() {
+      return EVENT_CALENDAR.filter(ev => evDiffDays(ev) >= 0).sort((a, b) => evKey(a).localeCompare(evKey(b)));
+    }
+    function keyEventsText(limit = 3) {
+      const up = upcomingEvents().filter(e => evDiffDays(e) <= 21);
+      const pick = up.filter(e => e.imp >= 3).slice(0, limit);
+      if (pick.length < limit) up.filter(e => e.imp === 2 && !pick.includes(e)).slice(0, limit - pick.length).forEach(e => pick.push(e));
+      pick.sort((a, b) => evKey(a).localeCompare(evKey(b)));
+      return pick.map(e => `${e.short} ${evWhen(e)}(${evDday(e)})`).join(" · ");
+    }
+
     function buildTwoSentenceSummary(newsItem) {
-      const titleClean = String(newsItem.title || "").replace(/<[^>]*>/g, "").trim();
+      const titleClean = String(newsItem.title || "").replace(/<[^>]*>/g, "").replace(/\s[-–|]\s[^-–|]{1,20}$/, "").trim();
       const rawSum = String(newsItem.summary || "").replace(/<[^>]*>/g, "").trim();
-      const parts = rawSum
-        .split(/(?<=[.!?다요])\s+/)
+      const isGeneric = t => !t || t.length < 14 || t === titleClean ||
+        /주요 이슈로 단기 수급과 투자심리에 영향을 주는 소식입니다|포인트 점검|관련 실시간 헤드라인입니다/.test(t);
+      const parts = isGeneric(rawSum) ? [] : rawSum
+        .split(/(?<=[.!?])\s+/)
         .map(s => s.trim())
-        .filter(s => s.length >= 6);
+        .filter(s => s.length >= 10 && !isGeneric(s));
 
-      const s1 = parts[0] && !parts[0].includes("포인트 점검")
-        ? parts[0]
-        : `[${newsItem.sector}] ${titleClean} 이슈가 부각되며 관련 업종 변동성이 확대되고 있습니다.`;
-
-      let s2 = parts[1] || "";
-      if (!s2) {
-        if (/외국인|매도|급락|하락|붕괴/.test(titleClean)) {
-          s2 = "외국인·기관 수급 이탈 여부와 주요 지지선 안착을 먼저 확인한 뒤 분할 대응하는 것이 유리합니다.";
-        } else if (/금리|FOMC|PCE|CPI|연준|인플레|국채|달러/.test(titleClean)) {
-          s2 = "거시 지표 결과에 따라 국채금리와 성장주·수출주 수급 방향이 갈릴 수 있어 발표 전후 변동성에 유의해야 합니다.";
-        } else {
-          s2 = "단기 거래량 동반 여부와 대장주 추세 유지 여부에 따라 순환매 유입 강도가 결정될 전망입니다.";
-        }
-      }
+      // 1번: 기사 본문 요약이 있으면 그것, 없으면 기사 제목 그대로
+      const s1 = parts[0] || titleClean;
+      // 2번: 기사에 실제로 있는 두 번째 문장만 사용 (없으면 표시하지 않음 → 반복 문구 제거)
+      const s2 = parts[1] && parts[1] !== s1 ? parts[1] : "";
       return [s1, s2];
     }
 
@@ -1768,70 +1854,73 @@
     function buildWeeklyAndAllEvents(m, allNews) {
       const stamp = formatNowStamp(m.updatedAt);
       const bounds = getThisWeekBounds(stamp.dateObj);
-      const fromApi = Array.isArray(m.events) ? m.events : [];
-      const fromNews = allNews.filter(n => /FOMC|PCE|CPI|고용|금리|연준|실적|발표|일정|국채|환율|배당|선물/i.test(`${n.title} ${n.summary}`));
-
-      const items = [];
-      fromApi.forEach(ev => {
-        const rawDate = ev.pubDate || ev.date || ev.time || "";
-        const parsed = parseLooseDate(rawDate, stamp.dateObj.getFullYear());
-        const isThisWeek = parsed ? (parsed >= bounds.start && parsed <= bounds.end) : true;
-        items.push({
-          label: ev.title || ev.name || ev.label || "주요 경제 일정",
-          date: rawDate || "이번주 예정",
-          isThisWeek
-        });
+      const upcoming = upcomingEvents();
+      const items = upcoming.map(ev => {
+        const d = evDateObj(ev);
+        return {
+          label: `${ev.short} — ${ev.title}`,
+          date: `${evWhen(ev)} · ${evDday(ev)}`,
+          isThisWeek: d >= bounds.start && d <= bounds.end,
+          imp: ev.imp
+        };
       });
-
-      fromNews.slice(0, 4).forEach(n => {
-        const parsed = parseLooseDate(n.pubDate, stamp.dateObj.getFullYear());
-        const isThisWeek = parsed ? (parsed >= bounds.start && parsed <= bounds.end) : true;
-        items.push({
-          label: n.title,
-          date: n.pubDate || stamp.dateLabel,
-          isThisWeek
-        });
-      });
-
-      const weekDefaults = [
-        { label: "미국 주요 물가(PCE·CPI) 및 소비 지표 발표 체크", date: `이번주 (${bounds.label})`, isThisWeek: true },
-        { label: "연준(Fed) 위원 발언 및 FOMC 통화정책 기조 점검", date: `이번주 (${bounds.label})`, isThisWeek: true },
-        { label: "국내외 주간 신규 실업수당·제조업 PMI 지표 확인", date: `이번주 (${bounds.label})`, isThisWeek: true }
-      ];
-
-      weekDefaults.forEach(wd => {
-        if (items.filter(x => x.isThisWeek).length < 3) items.push(wd);
-      });
-
-      items.push({ label: "미국 비농업 고용지표(NFP) 월간 정례 체크", date: "매월 첫째주 금요일", isThisWeek: false });
-      items.push({ label: "분기 선물·옵션 만기 및 실적 시즌 가이던스 점검", date: "정례 일정", isThisWeek: false });
-
-      return { bounds, items };
+      const next = upcoming[0] ? `${upcoming[0].short} ${evWhen(upcoming[0])}` : "";
+      return { bounds, items, next };
     }
 
     function buildBeginnerAnalogy(kPct, qPct, nPct, fx) {
       const isWeak = (kPct !== null && kPct <= -1.0) || (nPct !== null && nPct <= -0.8);
       const isStrong = (kPct !== null && kPct >= 1.2) || (qPct !== null && qPct >= 1.5);
+      const now = new Date();
+      const doy = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+      const pick = (arr, off = 0) => arr[(doy + off) % arr.length];
+      const sg = v => (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
+      const nums = [
+        kPct !== null ? `코스피 ${sg(kPct)}` : "",
+        qPct !== null ? `코스닥 ${sg(qPct)}` : "",
+        nPct !== null ? `나스닥 ${sg(nPct)}` : "",
+        fx ? `환율 ${escapeHtml(fx.val)}` : ""
+      ].filter(Boolean).join(" · ");
+      const head = `<div style="font-weight:900; font-size:0.93rem; margin-bottom:5px;">💡 쉽게 말하면 (초보자용 오늘 시황 비유)</div>
+        ${nums ? `<div style="font-size:0.78rem; color:#475569; margin-bottom:4px;">오늘 숫자: ${underlinePctOnly(nums)}</div>` : ""}`;
 
-      if (isWeak) {
-        return `
-          <div style="font-weight:900; font-size:0.93rem; margin-bottom:5px;">💡 쉽게 말하면 (초보자용 오늘 시황 비유)</div>
-          <div>1. <strong>간밤 미국이라는 큰형님이 감기 기운을 보이자, 오늘 우리 시장도 덩달아 몸을 사리며 대형주 위주로 짐을 덜어내는 분위기예요.</strong></div>
-          <div style="margin-top:3px;">2. <strong>소나기가 강하게 내릴 때는 우산 없이 뛰어나가기보다, 처마 밑에서 비가 잦아드는지(외국인 매도 진정) 확인한 뒤 천천히 발을 내딛는 게 안전합니다.</strong></div>
-        `;
-      }
-      if (isStrong) {
-        return `
-          <div style="font-weight:900; font-size:0.93rem; margin-bottom:5px;">💡 쉽게 말하면 (초보자용 오늘 시황 비유)</div>
-          <div>1. <strong>시장에 따뜻한 봄바람(매수세)이 불면서 그동안 눌려 있던 인기 종목들부터 차례대로 기지개를 켜는 날이에요.</strong></div>
-          <div style="margin-top:3px;">2. <strong>이미 출발한 버스를 무리해서 뛰어 타기보다, 다음 정류장(눌림목 지지선)에서 천천히 올라타는 전략이 훨씬 마음 편합니다.</strong></div>
-        `;
-      }
-      const fxNote = fx ? `환율(${fx.val})과 ` : "";
-      return `
-        <div style="font-weight:900; font-size:0.93rem; margin-bottom:5px;">💡 쉽게 말하면 (초보자용 오늘 시황 비유)</div>
-        <div>1. <strong>전체 시장이 한쪽으로 크게 달리기보다는, ${fxNote}뉴스에 따라 잘나가는 반과 쉬어가는 반이 나뉘는 '눈치보기 장세'예요.</strong></div>
-        <div style="margin-top:3px;">2. <strong>운동장 전체를 쫓아다니기보다 오늘 돈이 실제로 모이는 섹터 1~2곳만 골라 차분히 지켜보는 게 유리합니다.</strong></div>
+      const pool = isWeak ? {
+        a: [
+          "간밤 미국이라는 큰형님이 감기 기운을 보이자, 오늘 우리 시장도 덩달아 몸을 사리며 대형주 위주로 짐을 덜어내는 분위기예요.",
+          "파도가 높은 날 바다에 나가는 배가 줄듯, 오늘은 투자자들이 위험한 종목에서 한 발 물러서고 있어요.",
+          "갑자기 소나기가 쏟아져 다들 처마 밑으로 뛰어든 모양새예요. 거래는 줄고 눈치만 늘었습니다."
+        ],
+        b: [
+          "소나기가 강할 때는 우산 없이 뛰기보다, 처마 밑에서 비가 잦아드는지(외국인 매도 진정) 확인한 뒤 천천히 발을 내딛는 게 안전합니다.",
+          "떨어지는 칼날은 잡지 않는 게 원칙이에요. 거래량이 줄고 아랫꼬리가 달리는 걸 확인한 뒤 들어가도 늦지 않습니다.",
+          "현금을 조금 남겨두면 흔들리는 날 오히려 선택지가 생깁니다. 한 번에 사지 말고 나눠서 접근하세요."
+        ]
+      } : isStrong ? {
+        a: [
+          "시장에 따뜻한 봄바람(매수세)이 불면서 그동안 눌려 있던 인기 종목들부터 차례대로 기지개를 켜는 날이에요.",
+          "닫혀 있던 가게들이 하나둘 문을 여는 아침처럼, 오늘은 돈이 몰리는 곳이 분명하게 보여요.",
+          "썰물 뒤에 밀물이 들어오듯 매수세가 한꺼번에 들어오는 날입니다. 다만 물이 빨리 차는 만큼 빠지는 속도도 빠를 수 있어요."
+        ],
+        b: [
+          "이미 출발한 버스를 무리해서 뛰어 타기보다, 다음 정류장(눌림목 지지선)에서 천천히 올라타는 전략이 훨씬 마음 편합니다.",
+          "오른 종목을 쫓기보다 아직 덜 오른 같은 업종 종목을 살펴보는 게 부담이 적어요.",
+          "수익이 났다면 일부만 챙겨 두세요. 남은 물량으로 추세를 끝까지 따라가는 편이 마음이 편합니다."
+        ]
+      } : {
+        a: [
+          `전체 시장이 한쪽으로 크게 달리기보다는, ${fx ? `환율(${escapeHtml(fx.val)})과 ` : ""}뉴스에 따라 잘나가는 반과 쉬어가는 반이 나뉘는 '눈치보기 장세'예요.`,
+          "신호등이 노란불인 사거리처럼, 다들 속도를 줄이고 앞차(주도주)를 지켜보는 날이에요.",
+          "시험 직전 교실처럼 조용합니다. 큰 뉴스(발표) 한 방을 기다리며 거래가 잠잠해진 모양새예요."
+        ],
+        b: [
+          "운동장 전체를 쫓아다니기보다 오늘 돈이 실제로 모이는 섹터 1~2곳만 골라 차분히 지켜보는 게 유리합니다.",
+          "방향이 없을 땐 쉬는 것도 전략이에요. 발표 일정 전후로 비중을 조절하고 무리한 매매는 줄여보세요.",
+          "작게 사서 작게 확인하는 연습을 하기 좋은 날이에요. 손절선을 먼저 정해두고 접근하세요."
+        ]
+      };
+      return `${head}
+        <div>1. <strong>${pick(pool.a)}</strong></div>
+        <div style="margin-top:3px;">2. <strong>${pick(pool.b, 1)}</strong></div>
       `;
     }
 
@@ -1886,31 +1975,24 @@
 
         <div class="dec-sched-bar">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
-            <strong style="color:#4c1d95;">🗓️ 2026년 12월 핵심 매크로 발표 순서 안내 (고용 NFP → CPI → FOMC → PCE)</strong>
-            <span style="font-size:0.74rem; color:#6d28d9; font-weight:800;">※ 세부 일시는 각 기관 발표 캘린더 기준으로 확인</span>
+            <strong style="color:#4c1d95;">🗓️ 2026년 12월 핵심 매크로 발표 (고용 → FOMC → CPI → PCE)</strong>
+            <span style="font-size:0.74rem; color:#6d28d9; font-weight:800;">※ 공식 발표일 기준 · 한국시간</span>
           </div>
           <div class="dec-sched-flow">
-            <div class="dec-step-card">
-              <strong>① 고용 (NFP)</strong><br/>
-              2026년 12월 초순 발표 (12.04 전후)<br/>
-              <span style="color:#475569;">고용·임금 강도로 경기·금리 경로 1차 가늠</span>
-            </div>
-            <div class="dec-step-card">
-              <strong>② CPI (소비자물가)</strong><br/>
-              2026년 12월 중순 발표 (12.10 전후)<br/>
-              <span style="color:#475569;">헤드라인·근원 물가 둔화 폭 확인</span>
-            </div>
-            <div class="dec-step-card">
-              <strong>③ FOMC (금리 결정·점도표)</strong><br/>
-              2026년 12월 중순 정례회의 (12.15~16 전후)<br/>
-              <span style="color:#475569;">기준금리 결정 및 연준 정책 전망 반영</span>
-            </div>
-            <div class="dec-step-card">
-              <strong>④ PCE 물가 (개인소비지출)</strong><br/>
-              2026년 12월 하순 발표 (12.23 전후)<br/>
-              <span style="color:#475569;">연준 선호 물가 지표로 연말 수급 방향 점검</span>
-            </div>
+            ${[
+              { t: "① 고용 (NFP)", d: "2026-12-04", dt: "12/4(금) 22:30", n: "고용·임금 강도로 경기·금리 경로 1차 가늠" },
+              { t: "② FOMC (금리 결정·점도표)", d: "2026-12-09", dt: "12/9(수) 결정, 12/10 새벽", n: "25bp 인상, 2027년 추가 인상 시사(보도 기준)" },
+              { t: "③ CPI (소비자물가)", d: "2026-12-10", dt: "12/10(목) 22:30", n: "헤드라인·근원 물가 흐름 확인" },
+              { t: "④ PCE 물가", d: "2026-12-23", dt: "12/23(수) 22:30", n: "연준 공식 물가 지표 · 3분기 GDP 확정치와 동시" }
+            ].map(x => {
+              const [yy, mm, dd] = x.d.split("-").map(Number);
+              const t0 = new Date(); const today = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+              const diff = Math.round((new Date(yy, mm - 1, dd) - today) / 86400000);
+              const st = diff < 0 ? `<span class="badge neutral">발표 완료</span>` : diff === 0 ? `<span class="badge pink">오늘</span>` : `<span class="badge mint">D-${diff} 예정</span>`;
+              return `<div class="dec-step-card"><strong>${x.t}</strong> ${st}<br/>${x.dt}<br/><span style="color:#475569;">${x.n}</span></div>`;
+            }).join("")}
           </div>
+          <div style="font-size:0.78rem; color:#4c1d95; margin-top:6px;">이후 일정: ${escapeHtml(keyEventsText(4))}</div>
         </div>
       `;
     }
@@ -1939,6 +2021,9 @@
       } else {
         oneLineAction = `🎯 ${stamp.dateLabel} 실시간 대응 방향: 방향성 탐색 장세이므로 순환매 유입 섹터 중심의 선별 접근과 주요 지표 발표 전후 비중 조절을 권장합니다.`;
       }
+
+      const keyEv = keyEventsText(3);
+      if (keyEv) oneLineAction += ` 📅 임박한 중대 발표: ${keyEv}`;
 
       const krNews = allNews.filter(n => !n.isUS).slice(0, 2);
       const usNews = allNews.filter(n => n.isUS).slice(0, 2);
@@ -2103,7 +2188,7 @@
 
       $("upcomingEventsStrip").innerHTML = filteredEvents.length
         ? filteredEvents.map(ev => `<span class="event-chip">🗓️ [${escapeHtml(ev.date)}] ${formatRichText(ev.label)}</span>`).join("")
-        : `<span class="event-chip">이번주 등록된 주요 일정이 없습니다.</span>`;
+        : `<span class="event-chip">이번주 남은 발표 예정이 없습니다.${nar.schedData.next ? ` 다음: ${escapeHtml(nar.schedData.next)}` : ""}</span>`;
 
       $("newsSynthesisBox").innerHTML = nar.synthHtml;
       $("easyAnalogyBox").innerHTML = nar.analogyHtml;
@@ -2168,13 +2253,16 @@
         $("twoSentSummaryBody").innerHTML = `<div style="font-size:0.8rem; color:var(--muted);">'2문장 요약 펼쳐보기' 탭을 누르면 원문 기사별 핵심 2문장 요약을 확인할 수 있습니다.</div>`;
       } else {
         $("twoSentSummaryBody").innerHTML = list.length
-          ? `<div class="two-sent-list">` + list.slice(0, 8).map((n, idx) => {
+          ? `<div class="two-sent-list">` + (() => { window.__seenSum2 = new Set(); return ""; })() + list.slice(0, 8).map((n, idx) => {
+              const seenSum2 = window.__seenSum2;
               const [s1, s2] = buildTwoSentenceSummary(n);
+              const dup2 = s2 && seenSum2.has(s2);
+              if (s2) seenSum2.add(s2);
               return `
                 <div class="two-sent-item">
                   <div style="font-weight:900; color:#1d4ed8; margin-bottom:4px;">#${idx + 1} [${escapeHtml(n.sector)}] ${escapeHtml(n.source)}</div>
-                  <div>1) ${formatRichText(s1)}</div>
-                  <div style="margin-top:3px; color:#334155;">2) ${formatRichText(s2)}</div>
+                  <div>${s2 && !dup2 ? "1) " : ""}${formatRichText(s1)}</div>
+                  ${s2 && !dup2 ? `<div style="margin-top:3px; color:#334155;">2) ${formatRichText(s2)}</div>` : ""}
                 </div>
               `;
             }).join("") + `</div>`
@@ -2644,6 +2732,7 @@
           headline, rationale,
           keyLevelText: `1파 시작 ${fmtPrice(c.start.price)} · 2파 끝 ${fmtPrice(c.points[2].price)} · 3파 끝 ${fmtPrice(c.points[3].price)} · 5파 끝 ${fmtPrice(c.end.price)}`,
           zone: { startIdx: c.points[4].idx, endIdx: lastIdx, low: Math.min(c.points[4].price,lastClose)*0.99, high: Math.max(c.points[5].price,lastClose)*1.01, label: c.diagonal ? "다이아고날 후보" : "5파 검토 구간" },
+          diag: c.diagonal ? { up: c.up, overlap: /4파 중첩/.test(c.type), p3: c.points[3].price, p4: c.points[4].price, p5: c.end.price, p1: c.points[1].price } : null,
           pathPts: makePath(c.points), timingText: timeSummary,
           validationText: `핵심 규칙: ${warnings}.${softText} 5파 길이 ${fifthRatio.toFixed(2)}배 · 5파 기간 ${c.dur[4]}봉/${c.calDur[4]}일.`,
           alternativeText: c.diagonal ? "다이아고날은 1·3·5파 및 2·4파의 내부 3파 구조와 추세선 수렴 여부까지 확인해야 확정할 수 있습니다." : "대안 해석: 마지막 스윙이 확정되지 않았다면 파동 번호가 바뀔 수 있습니다."
@@ -2661,6 +2750,36 @@
         zone: null, pathPts, timingText: "파동 구조 확정 전 기간 비율 산출 보류", validationText: `피벗 ${pivots.length}개 · 최소 스윙 필터 <span class='pct-u'>${(minSwingPct*100).toFixed(1)}%</span>`,
         alternativeText: "대안 해석: 지그재그·플랫·삼각수렴 등 조정파동일 수 있으며, 더 큰 시간 단위의 차트 확인이 필요합니다."
       };
+    }
+
+    function diagonalInterpretHtml(info) {
+      const d = info && info.diag;
+      if (!d) return "";
+      const shape = d.overlap
+        ? "4파가 1파 가격대를 침범했습니다. 일반 5파(충격파)에서는 규칙 위반이라, 이런 경우 다이아고날(쐐기형)로 해석하는 쪽이 설득력이 있습니다."
+        : "고점과 저점이 점점 좁아지는(수렴) 쐐기 모양입니다.";
+      if (d.up) {
+        return `
+          <div class="diag-box">
+            <div style="font-weight:900;">🔷 다이아고날 해석 (상승 쐐기 · 힘이 빠지는 막판 상승 후보)</div>
+            <div class="dg-row">• <strong>모양:</strong> ${shape}</div>
+            <div class="dg-row">• <strong>의미:</strong> 올라가긴 하지만 한 칸씩 힘이 약해지는 상승입니다. 추세의 막바지(엔딩)라면 쐐기 끝에서 급하게 되돌리는 경우가 많습니다.</div>
+            <div class="dg-row">• <strong>흐름 시나리오:</strong> 5파 고점 <strong>${fmtPrice(d.p5)}</strong> 부근에서 거래량이 줄고 하락 다이버전스가 겹치면, 4파 저점 <strong>${fmtPrice(d.p4)}</strong> 방향까지 되돌림이 나올 수 있습니다.</div>
+            <div class="dg-row">• <strong>해석이 약해지는 경우:</strong> ${fmtPrice(d.p5)} 위로 거래량을 동반해 안착하면 쐐기 해석은 약해집니다.</div>
+            <div class="dg-row">• <strong>대응 참고:</strong> 새로 추격 매수하기보다 분할 이익 실현·비중 관리가 유리하고, ${fmtPrice(d.p4)} 이탈 시 하락 전환 신호로 봅니다.</div>
+            <div style="font-size:0.74rem; color:#475569; margin-top:5px;">※ 후보 단계입니다. 각 파동 안의 세부 구조와 추세선 수렴까지 확인해야 확정할 수 있습니다.</div>
+          </div>`;
+      }
+      return `
+        <div class="diag-box">
+          <div style="font-weight:900;">🔷 다이아고날 해석 (하락 쐐기 · 힘이 빠지는 막판 하락 후보)</div>
+          <div class="dg-row">• <strong>모양:</strong> ${shape}</div>
+          <div class="dg-row">• <strong>의미:</strong> 내려가긴 하지만 낙폭이 점점 줄어드는 하락입니다. 하락 막바지라면 바닥 근처에서 강한 반등이 나올 수 있습니다.</div>
+          <div class="dg-row">• <strong>흐름 시나리오:</strong> 5파 저점 <strong>${fmtPrice(d.p5)}</strong> 부근에서 거래량이 줄고 상승 다이버전스가 겹치면, 4파 고점 <strong>${fmtPrice(d.p4)}</strong> 방향까지 반등이 나올 수 있습니다.</div>
+          <div class="dg-row">• <strong>해석이 약해지는 경우:</strong> ${fmtPrice(d.p5)} 아래로 거래량을 동반해 추가 이탈하면 쐐기 해석은 약해집니다.</div>
+          <div class="dg-row">• <strong>대응 참고:</strong> 바닥을 단정해 한 번에 매수하기보다, 반등 확인 후 분할로 접근하고 저점 이탈 시 손절 기준을 지키세요.</div>
+          <div style="font-size:0.74rem; color:#475569; margin-top:5px;">※ 후보 단계입니다. 각 파동 안의 세부 구조와 추세선 수렴까지 확인해야 확정할 수 있습니다.</div>
+        </div>`;
     }
 
     function renderWaveAnalysisBox(info, divs) {
@@ -2688,6 +2807,7 @@
         ${info.timingText ? `<div style="margin-top:5px;">⏱️ <strong>파동 기간:</strong> ${info.timingText}</div>` : ""}
         ${info.validationText ? `<div style="margin-top:5px;">🧪 <strong>규칙·과도 여부:</strong> ${info.validationText}</div>` : ""}
         <div style="margin-top:5px; font-weight:800;">📌 핵심 가격 기준: ${info.keyLevelText}</div>
+        ${diagonalInterpretHtml(info)}
       `;
     }
 
@@ -2970,9 +3090,11 @@
       if (slice.length < 2) return;
 
       const fc = computeForecasts(state.dailySeries);
-      const padL = 82, padR = 168, padT = 36, padB = 34;
+      const mob = W < 640;
+      const padL = mob ? 50 : 82, padR = mob ? 78 : 168, padT = mob ? 42 : 36, padB = 34;
       const pW = W - padL - padR;
       const pH = H - padT - padB;
+      const fmtS = v => (state.currency === "KRW" ? Math.round(v).toLocaleString("ko-KR") : Number(v).toFixed(2));
 
       let minV = Infinity, maxV = -Infinity;
       let hiIdx = 0, loIdx = 0;
@@ -3013,11 +3135,11 @@
           ctx.font = "bold 10px sans-serif";
           ctx.textAlign = "left";
           ctx.textBaseline = "middle";
-          ctx.fillText(`매물 ${b.pct.toFixed(1)}% (${fmtPrice(b.mid)})`, padL + 4, yTop + barH / 2 + 1);
+          ctx.fillText(mob ? `${b.pct.toFixed(0)}%` : `매물 ${b.pct.toFixed(1)}% (${fmtPrice(b.mid)})`, padL + 4, yTop + barH / 2 + 1);
         });
       }
 
-      ctx.font = "11px sans-serif";
+      ctx.font = mob ? "10px sans-serif" : "11px sans-serif";
       for (let r = 0; r <= 7; r++) {
         const ratio = r / 7;
         const val = maxV - ratio * (maxV - minV);
@@ -3030,7 +3152,7 @@
         ctx.fillText(state.currency === "KRW" ? Math.round(val).toLocaleString("ko-KR") : val.toFixed(2), padL - 8, y);
       }
 
-      const cols = Math.min(8, slice.length - 1);
+      const cols = Math.min(mob ? 3 : 8, slice.length - 1);
       for (let c = 0; c <= cols; c++) {
         const idx = Math.round((c / cols) * (slice.length - 1));
         const x = xAt(idx);
@@ -3039,7 +3161,7 @@
         ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + pH); ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = "#475569"; ctx.textAlign = "center"; ctx.textBaseline = "top";
-        ctx.fillText(slice[idx].date.slice(2), x, padT + pH + 8);
+        ctx.fillText(mob ? slice[idx].date.slice(5) : slice[idx].date.slice(2), x, padT + pH + 8);
       }
 
       const barW = Math.max(2.5, Math.min(14, (pW / slice.length) * 0.62));
@@ -3062,25 +3184,27 @@
       ctx.font = "bold 10.5px sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "bottom";
-      const hiTag = `최고 ${fmtPrice(periodHigh)}`;
+      const hiTag = mob ? `최고 ${fmtS(periodHigh)}` : `최고 ${fmtPrice(periodHigh)}`;
       const hiW = ctx.measureText(hiTag).width + 8;
+      const hiXc = Math.max(padL + hiW / 2, Math.min(padL + pW - hiW / 2 + (mob ? 24 : 0), hiX));
       ctx.fillStyle = "#fff1f2";
-      ctx.fillRect(hiX - hiW / 2, Math.max(28, hiY - 18), hiW, 15);
+      ctx.fillRect(hiXc - hiW / 2, Math.max(28, hiY - 18), hiW, 15);
       ctx.strokeStyle = "#e11d48";
-      ctx.strokeRect(hiX - hiW / 2, Math.max(28, hiY - 18), hiW, 15);
+      ctx.strokeRect(hiXc - hiW / 2, Math.max(28, hiY - 18), hiW, 15);
       ctx.fillStyle = "#be123c";
-      ctx.fillText(hiTag, hiX, Math.max(41, hiY - 5));
+      ctx.fillText(hiTag, hiXc, Math.max(41, hiY - 5));
 
       ctx.textBaseline = "top";
-      const loTag = `최저 ${fmtPrice(periodLow)}`;
+      const loTag = mob ? `최저 ${fmtS(periodLow)}` : `최저 ${fmtPrice(periodLow)}`;
       const loW = ctx.measureText(loTag).width + 8;
       const loBoxY = Math.min(padT + pH - 16, loY + 4);
+      const loXc = Math.max(padL + loW / 2, Math.min(padL + pW - loW / 2 + (mob ? 24 : 0), loX));
       ctx.fillStyle = "#eff6ff";
-      ctx.fillRect(loX - loW / 2, loBoxY, loW, 15);
+      ctx.fillRect(loXc - loW / 2, loBoxY, loW, 15);
       ctx.strokeStyle = "#2563eb";
-      ctx.strokeRect(loX - loW / 2, loBoxY, loW, 15);
+      ctx.strokeRect(loXc - loW / 2, loBoxY, loW, 15);
       ctx.fillStyle = "#1d4ed8";
-      ctx.fillText(loTag, loX, loBoxY + 2);
+      ctx.fillText(loTag, loXc, loBoxY + 2);
       ctx.restore();
 
       const maStyle = { 5: "#10b981", 20: "#f59e0b", 45: "#06b6d4", 60: "#8b5cf6", 120: "#ec4899", 240: "#334155" };
@@ -3112,9 +3236,9 @@
         placedRightLabels.push(adjY);
 
         ctx.save();
-        ctx.font = "bold 10.5px sans-serif";
-        const bx = padL + pW + 6;
-        const bw = padR - 12;
+        ctx.font = mob ? "bold 9.5px sans-serif" : "bold 10.5px sans-serif";
+        const bx = padL + pW + (mob ? 3 : 6);
+        const bw = padR - (mob ? 5 : 12);
         ctx.fillStyle = bgCol;
         ctx.fillRect(bx, adjY - 8.5, bw, 17);
         ctx.strokeStyle = borderCol;
@@ -3123,7 +3247,7 @@
         ctx.fillStyle = textCol;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(text, bx + 5, adjY);
+        ctx.fillText(text, bx + (mob ? 3 : 5), adjY);
         ctx.restore();
       }
 
@@ -3132,20 +3256,20 @@
         ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 3]);
         ctx.beginPath(); ctx.moveTo(padL, yB); ctx.lineTo(padL + pW, yB); ctx.stroke();
         ctx.setLineDash([]);
-        drawRightAxisPriceBadge(yB, `지지·매수 ${fmtPrice(buyPrice)}`, "#ecfdf5", "#059669", "#065f46");
+        drawRightAxisPriceBadge(yB, mob ? `지지 ${fmtS(buyPrice)}` : `지지·매수 ${fmtPrice(buyPrice)}`, "#ecfdf5", "#059669", "#065f46");
       }
       if (state.feats.stopLine) {
         const yS = yAt(stopPrice);
         ctx.strokeStyle = "#e11d48"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
         ctx.beginPath(); ctx.moveTo(padL, yS); ctx.lineTo(padL + pW, yS); ctx.stroke();
         ctx.setLineDash([]);
-        drawRightAxisPriceBadge(yS, `손절선 ${fmtPrice(stopPrice)}`, "#fff1f2", "#e11d48", "#9f1239");
+        drawRightAxisPriceBadge(yS, mob ? `손절 ${fmtS(stopPrice)}` : `손절선 ${fmtPrice(stopPrice)}`, "#fff1f2", "#e11d48", "#9f1239");
       }
 
       state.customSRLines.forEach((ln, idx) => {
         const yL = yAt(ln.price);
         const col = ln.type === "SUPPORT" ? "#0d9488" : "#db2777";
-        const tag = ln.type === "SUPPORT" ? `지지#${idx + 1} ${fmtPrice(ln.price)}` : `저항#${idx + 1} ${fmtPrice(ln.price)}`;
+        const tag = ln.type === "SUPPORT" ? `지지#${idx + 1} ${mob ? fmtS(ln.price) : fmtPrice(ln.price)}` : `저항#${idx + 1} ${mob ? fmtS(ln.price) : fmtPrice(ln.price)}`;
         ctx.strokeStyle = col; ctx.lineWidth = 2.0; ctx.setLineDash([7, 3]);
         ctx.beginPath(); ctx.moveTo(padL, yL); ctx.lineTo(padL + pW, yL); ctx.stroke();
         ctx.setLineDash([]);
@@ -3160,7 +3284,7 @@
 
       const lastX = xAt(slice.length - 1);
       const lastY = yAt(lastClose);
-      const rightEdge = padL + pW + 34;
+      const rightEdge = padL + pW + (mob ? 14 : 34);
 
       if (state.feats.pred1W) {
         const w1X = Math.min(rightEdge, lastX + 26);
@@ -3168,7 +3292,7 @@
         ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]);
         ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(w1X, w1Y); ctx.stroke();
         ctx.setLineDash([]);
-        drawRightAxisPriceBadge(w1Y, `1주예상 ${fmtPrice(fc.w1Mid)}`, "#e0f2fe", "#0284c7", "#0369a1");
+        drawRightAxisPriceBadge(w1Y, mob ? `1주 ${fmtS(fc.w1Mid)}` : `1주예상 ${fmtPrice(fc.w1Mid)}`, "#e0f2fe", "#0284c7", "#0369a1");
       }
 
       if (state.feats.pred1M) {
@@ -3177,11 +3301,17 @@
         ctx.strokeStyle = "#7c3aed"; ctx.lineWidth = 2.2; ctx.setLineDash([7, 3]);
         ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(m1X, m1Y); ctx.stroke();
         ctx.setLineDash([]);
-        drawRightAxisPriceBadge(m1Y, `1달예상 ${fmtPrice(fc.m1Mid)}`, "#ede9fe", "#7c3aed", "#6d28d9");
+        drawRightAxisPriceBadge(m1Y, mob ? `1달 ${fmtS(fc.m1Mid)}` : `1달예상 ${fmtPrice(fc.m1Mid)}`, "#ede9fe", "#7c3aed", "#6d28d9");
       }
 
       ctx.fillStyle = "#0f172a"; ctx.font = "bold 11.5px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-      ctx.fillText(`구간 최고: ${fmtPrice(periodHigh)} · 구간 최저: ${fmtPrice(periodLow)} · 현재가: ${fmtPrice(lastClose)}`, padL + 4, 18);
+      if (mob) {
+        ctx.font = "bold 10.5px sans-serif";
+        ctx.fillText(`최고 ${fmtS(periodHigh)} · 최저 ${fmtS(periodLow)}`, 8, 10);
+        ctx.fillText(`현재가 ${fmtS(lastClose)}`, 8, 25);
+      } else {
+        ctx.fillText(`구간 최고: ${fmtPrice(periodHigh)} · 구간 최저: ${fmtPrice(periodLow)} · 현재가: ${fmtPrice(lastClose)}`, padL + 4, 18);
+      }
 
       const tfName = state.tf === "D" ? "일봉" : state.tf === "W" ? "주봉" : "월봉";
       $("chartMetaLeft").textContent = `${tfName} ${slice[0].date} ~ ${slice[slice.length - 1].date} (${slice.length}/${state.series.length}봉) · 사용자 선 ${state.customSRLines.length}개`;
@@ -3203,7 +3333,8 @@
 
       const slice = getSlice();
       if (slice.length < 2) return;
-      const padL = 82, padR = 168, padT = 14, padB = 18;
+      const mobS = W < 640;
+      const padL = mobS ? 50 : 82, padR = mobS ? 78 : 168, padT = 14, padB = 18;
       const pW = W - padL - padR, pH = H - padT - padB;
       const maxV = Math.max(...slice.map(d => d.volume || 1));
       const bw = Math.max(2, (pW / slice.length) * 0.62);
@@ -3214,6 +3345,119 @@
         ctx.fillStyle = d.close >= d.open ? "rgba(225, 29, 72, 0.58)" : "rgba(37, 99, 235, 0.58)";
         ctx.fillRect(x - bw / 2, padT + pH - h, bw, h);
       });
+    }
+
+    function htfRsi(ser, period) {
+      const n = ser.length;
+      const p = Math.max(3, Math.min(period, n - 1));
+      let g = 0, l = 0;
+      for (let k = n - p; k < n; k++) {
+        const diff = ser[k].close - ser[k - 1].close;
+        if (diff >= 0) g += diff; else l -= diff;
+      }
+      return 100 - 100 / (1 + (l === 0 ? 100 : g / l));
+    }
+
+    function htfAnalyze(tf) {
+      const label = tf === "W" ? "주봉" : "월봉";
+      const agg = aggregateCandles(state.dailySeries, tf);
+      if (!agg || agg.length < 6) return { tf, label, ok: false };
+      const ser = enrichIndicators(agg);
+      const n = ser.length, last = ser[n - 1];
+      const mp = tf === "W" ? [5, 10, 20] : [3, 6];
+      const ma = mp.map(p => calcMA(ser, n - 1, p));
+      const pctOf = (a, b) => (b ? ((a - b) / b) * 100 : 0);
+      const lastPct = pctOf(last.close, ser[n - 2].close);
+      const pct3 = pctOf(last.close, ser[Math.max(0, n - 4)].close);
+      const upBars = ser.slice(-3).filter(d => d.close >= d.open).length;
+      const lo = Math.min(...ser.map(d => d.low)), hi = Math.max(...ser.map(d => d.high));
+      const pos = hi > lo ? ((last.close - lo) / (hi - lo)) * 100 : 50;
+      const rsi = htfRsi(ser, tf === "W" ? 14 : 6);
+      const prevVols = ser.slice(Math.max(0, n - 5), n - 1).map(d => d.volume || 0);
+      const avgV = prevVols.length ? prevVols.reduce((a, b) => a + b, 0) / prevVols.length : 0;
+      const volRatio = avgV ? (last.volume || 0) / avgV : 1;
+      const wave = evaluateFibonacciElliott(ser, "AUTO");
+      const divs = detectDivergences(ser);
+      const recent = ser.slice(-8);
+      const sup = Math.min(...recent.map(d => d.low)), res = Math.max(...recent.map(d => d.high));
+
+      let trend, tScore;
+      const [m1, m2, m3] = ma;
+      if (tf === "W") {
+        if (m1 && m2 && m3 && last.close > m1 && m1 > m2 && m2 > m3) { trend = "정배열 상승 추세 (5·10·20주선 위)"; tScore = 2; }
+        else if (m1 && m2 && m3 && last.close < m1 && m1 < m2 && m2 < m3) { trend = "역배열 하락 추세 (이동평균 아래)"; tScore = -2; }
+        else if (m2 && last.close > m2) { trend = "10주선 위 · 단기 회복/박스 상단"; tScore = 1; }
+        else { trend = "10주선 아래 · 조정/박스 하단"; tScore = -1; }
+      } else {
+        if (m1 && m2 && last.close > m1 && m1 > m2) { trend = "정배열 (3·6개월선 위)"; tScore = 2; }
+        else if (m1 && m2 && last.close < m1 && m1 < m2) { trend = "역배열 (3·6개월선 아래)"; tScore = -2; }
+        else if (m1 && last.close > m1) { trend = "3개월선 위 · 회복 시도"; tScore = 1; }
+        else { trend = "3개월선 아래 · 조정"; tScore = -1; }
+      }
+      let score = tScore + (pct3 > 0 ? 1 : -1);
+      if (rsi >= 70) score -= 0.5; else if (rsi <= 30) score += 0.5;
+      if (divs.bear.length) score -= 0.5;
+      if (divs.bull.length) score += 0.5;
+      if (wave.code === "DIAGONAL") score += (wave.diag && wave.diag.up ? -0.5 : 0.5);
+
+      let verdict, vCls, advice;
+      if (score >= 2) { verdict = "상승 우위"; vCls = "mint"; advice = "큰 흐름이 위쪽입니다. 일봉 눌림목 지지 확인 시 분할 접근을 검토할 수 있습니다."; }
+      else if (score >= 0.5) { verdict = "완만한 상승·눌림 관찰"; vCls = "mint"; advice = "방향은 위지만 힘이 강하진 않습니다. 지지선 위에서 거래량이 붙는지 확인하세요."; }
+      else if (score > -1) { verdict = "방향 탐색(횡보)"; vCls = "neutral"; advice = "뚜렷한 방향이 없습니다. 박스 상·하단 돌파 여부를 확인하고 무리한 비중은 피하세요."; }
+      else if (score > -2) { verdict = "조정 우위"; vCls = "amber"; advice = "되돌림 구간입니다. 지지선 이탈 여부를 먼저 확인하고 반등은 분할로만 접근하세요."; }
+      else { verdict = "하락 압력"; vCls = "pink"; advice = "큰 흐름이 아래입니다. 신규 진입은 보수적으로, 기존 보유분은 손절 기준을 점검하세요."; }
+
+      if (rsi >= 70 || pos >= 90) advice += " 다만 과열·고점 부근이라 추격 매수는 조심하세요.";
+      return { tf, label, ok: true, n, last, trend, lastPct, pct3, upBars, pos, rsi, volRatio, wave, divs, sup, res, verdict, vCls, advice, score };
+    }
+
+    function renderHtfAnalysis() {
+      const grid = $("htfGrid");
+      if (!grid || !state.dailySeries || state.dailySeries.length < 30) return;
+      const sgn = v => (v >= 0 ? "+" : "") + v.toFixed(1) + "%";
+      const col = v => (v >= 0 ? "#e11d48" : "#2563eb");
+      const rows = ["W", "M"].map(tf => {
+        const a = htfAnalyze(tf);
+        if (!a.ok) return { a, html: `<div class="htf-card"><strong>${a.label}</strong><div style="margin-top:6px;">분석에 필요한 데이터가 부족합니다.</div></div>` };
+        const rsiTxt = a.rsi >= 70 ? "과열권" : a.rsi <= 30 ? "과매도권" : "중립";
+        const waveTxt = a.wave.code === "DIAGONAL"
+          ? `다이아고날 후보 (${a.wave.diag && a.wave.diag.up ? "상승 막판 힘 빠짐 주의" : "하락 막판 반등 후보"})`
+          : (a.wave.code === "WAVE_WAIT" ? "파동 구조 미확정" : "1~5파 구조 후보");
+        const dvTxt = [a.divs.bull.length ? "🔺상승 다이버전스 감지" : "", a.divs.bear.length ? "🔻하락 다이버전스 감지" : ""].filter(Boolean).join(" · ") || "없음";
+        const volNote = a.tf === "W" ? "이번 주 봉은 진행 중이면 거래량이 덜 쌓여 있을 수 있어요" : "이번 달 봉은 진행 중이면 거래량이 덜 쌓여 있을 수 있어요";
+        const html = `
+          <div class="htf-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <strong style="font-size:0.98rem;">${a.label} 분석</strong>
+              <span class="badge ${a.vCls}">${a.verdict}</span>
+            </div>
+            <ul>
+              <li><strong>추세:</strong> ${a.trend}</li>
+              <li><strong>최근 3봉:</strong> <span style="color:${col(a.pct3)}; font-weight:800;"><span class="pct-u">${sgn(a.pct3)}</span></span> (양봉 ${a.upBars}/3) · 이번 봉 <span style="color:${col(a.lastPct)}; font-weight:800;"><span class="pct-u">${sgn(a.lastPct)}</span></span></li>
+              <li><strong>구간 위치:</strong> 저점 0 ~ 고점 100 중 <span class="pct-u">${a.pos.toFixed(0)}%</span> 지점</li>
+              <li><strong>RSI:</strong> ${a.rsi.toFixed(0)} (${rsiTxt})</li>
+              <li><strong>거래량:</strong> 직전 평균의 ${a.volRatio.toFixed(1)}배 <span style="color:#64748b; font-size:0.76rem;">(${volNote})</span></li>
+              <li><strong>파동:</strong> ${waveTxt}</li>
+              <li><strong>다이버전스:</strong> ${dvTxt}</li>
+              <li><strong>최근 8봉 지지·저항:</strong> ${fmtPrice(a.sup)} / ${fmtPrice(a.res)}</li>
+            </ul>
+            <div class="htf-verdict">💡 ${a.advice}</div>
+            ${a.tf === "M" ? `<div style="font-size:0.74rem; color:#64748b; margin-top:5px;">※ 월봉은 약 1년치 데이터(약 12개 봉)라 참고용으로 봐주세요.</div>` : ""}
+          </div>`;
+        return { a, html };
+      });
+      grid.innerHTML = rows.map(r => r.html).join("");
+      const [w, m] = rows.map(r => r.a);
+      let combined;
+      if (!w.ok || !m.ok) combined = "주봉·월봉 데이터가 충분하지 않아 종합 판단을 보류합니다.";
+      else if (w.score >= 0.5 && m.score >= 0.5) combined = "✅ 주봉·월봉 모두 위쪽입니다. 일봉에서 눌림목 지지가 확인되면 접근을 검토할 수 있는 환경입니다.";
+      else if (w.score <= -1 && m.score <= -1) combined = "⚠️ 주봉·월봉 모두 약세입니다. 일봉 반등은 짧을 수 있어 비중을 작게 가져가세요.";
+      else if (w.score >= 0.5 && m.score < 0.5) combined = "🔎 주봉은 회복 중이지만 월봉은 아직 확인이 필요합니다. 단기 반등 위주로 보고 월봉 이동평균 회복 여부를 지켜보세요.";
+      else if (w.score < 0.5 && m.score >= 0.5) combined = "🔎 월봉 큰 흐름은 위지만 주봉이 조정 중입니다. 주봉 지지 구간에서 멈추는지 확인한 뒤 분할 접근하세요.";
+      else combined = "🔎 주봉·월봉 방향이 뚜렷하지 않습니다. 박스 돌파 방향을 확인하고 무리한 매매는 피하세요.";
+      $("htfCombined").textContent = combined;
+      const bd = $("htfBadge");
+      if (w.ok && m.ok) { bd.textContent = `주봉 ${w.verdict} · 월봉 ${m.verdict}`; }
     }
 
     function renderStockIssue() {
@@ -3461,9 +3705,7 @@
       $("candleTfGroup").querySelectorAll("button").forEach(btn => btn.classList.toggle("active", btn.dataset.tf === state.tf));
     }
 
-    function syncWaveModeButtons() {
-      $("waveModeGroup").querySelectorAll("button").forEach(btn => btn.classList.toggle("active", btn.dataset.wmode === state.waveMode));
-    }
+    function syncWaveModeButtons() { /* 자동 분석만 사용 */ }
 
     function updateSrModeButtons() {
       $("addSupportModeBtn").classList.toggle("sr-btn-active", state.srDrawMode === "SUPPORT");
@@ -3514,6 +3756,51 @@
       runCustomFilter();
     }
 
+
+    function resolveKrCode() {
+      const m = String(state.symbol || "").match(/(\d{6})/);
+      if (m) return m[1];
+      const p = state.stocksPool.find(s => s.displayName === state.stockName && /^\d{6}$/.test(s.code));
+      return p ? p.code : null;
+    }
+
+    function copyStockName(name) {
+      try { navigator.clipboard && navigator.clipboard.writeText(name).catch(() => {}); } catch (e) { /* 복사 실패해도 링크는 열립니다 */ }
+    }
+
+    function renderStockLinks() {
+      const box = $("stockLinksBox");
+      if (!box) return;
+      const rawName = String(state.stockName || state.symbol || "");
+      const name = escapeHtml(rawName);
+      const code = resolveKrCode();
+      const q = encodeURIComponent(rawName);
+      const A = (cls, href, text, extra = "") => `<a class="stock-link-btn ${cls}" href="${href}" target="_blank" rel="noopener noreferrer" ${extra}>${text}</a>`;
+      let btns, hint = "";
+      if (code) {
+        // 네이버 증권 모바일 주소(m.stock.naver.com)는 종목 코드로 해당 종목 페이지를 바로 엽니다.
+        // (예전 finance.naver.com 주소는 종목 메인으로 되돌려져 탭이 풀립니다)
+        const m = `https://m.stock.naver.com/domestic/stock/${code}`;
+        btns =
+          A("talk", `${m}/discussion`, "💬 종목 토론 ↗") +
+          A("news", `https://search.naver.com/search.naver?where=news&sm=tab_opt&sort=1&query=${q}`, "📰 종목 뉴스(최신순) ↗") +
+          A("disc", `https://dart.fss.or.kr/dsab007/main.do?option=corp&textCrpNm=${q}`, "📑 공시(DART) ↗", `onclick="copyStockName('${rawName.replace(/'/g, "")}')"`) +
+          A("", `${m}/total`, "📈 종합 ↗");
+        hint = `<div class="stock-links-hint">📑 공시는 누르면 종목명이 복사됩니다. DART 검색창에 비어 있으면 붙여넣기 하세요.</div>`;
+      } else if (/^[A-Za-z.\-]{1,6}$/.test(String(state.symbol || ""))) {
+        const t = encodeURIComponent(String(state.symbol).toUpperCase());
+        btns =
+          A("news", `https://finance.yahoo.com/quote/${t}/news`, "📰 Yahoo 뉴스 ↗") +
+          A("disc", `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${t}&type=&dateb=&owner=include&count=40`, "📑 SEC 공시 ↗") +
+          A("talk", `https://stocktwits.com/symbol/${t}`, "💬 Stocktwits 토론 ↗");
+      } else {
+        btns =
+          A("news", `https://search.naver.com/search.naver?where=news&sm=tab_opt&sort=1&query=${q}`, "📰 종목 뉴스 ↗") +
+          A("talk", `https://search.naver.com/search.naver?query=${q}%20%EC%A2%85%EB%AA%A9%ED%86%A0%EB%A1%A0`, "💬 토론 검색 ↗");
+      }
+      box.innerHTML = `<div class="stock-links-row"><span class="stock-links-label">🔎 ${name}</span>${btns}</div>${hint}`;
+    }
+
     window.loadStock = async (queryInput, shouldScroll = false, forceTf = null, noCache = false) => {
       const q = String(queryInput || "").trim() || state.symbol;
       if (forceTf) state.tf = forceTf;
@@ -3555,6 +3842,8 @@
       $("resAvg").value = state.currency === "KRW" ? Math.round(curLast * 1.15) : (curLast * 1.15).toFixed(2);
       autoPopulateRescueLevels();
       applyTimeframeToChart();
+      renderStockLinks();
+      renderHtfAnalysis();
     };
 
     function bindTocHighlight() {
@@ -3657,12 +3946,6 @@
         $("waveAnalysisBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
-      $("waveModeGroup").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
-        state.waveMode = b.dataset.wmode;
-        syncWaveModeButtons();
-        drawMainChart();
-        $("waveAnalysisBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }));
 
       $("zoomInBtn").addEventListener("click", () => adjustZoom(0.75));
       $("zoomOutBtn").addEventListener("click", () => adjustZoom(1.35));
@@ -3759,6 +4042,57 @@
       });
 
       $("mainChartCanvas").addEventListener("mouseleave", () => { $("tooltip").style.display = "none"; });
+
+      /* ===== 모바일 터치: 좌우 스와이프 이동 · 두 손가락 확대/축소 · 터치 시 가격 표시 ===== */
+      (function bindChartTouch() {
+        const cv = $("mainChartCanvas");
+        let t0 = null, pinch0 = 0;
+        const readoutAt = clientX => {
+          const meta = cv._meta; if (!meta || !meta.slice.length) return;
+          const mx = clientX - cv.getBoundingClientRect().left;
+          if (mx < meta.padL || mx > meta.padL + meta.pW) return;
+          const idx = Math.max(0, Math.min(meta.slice.length - 1, Math.round(((mx - meta.padL) / meta.pW) * (meta.slice.length - 1))));
+          const d = meta.slice[idx];
+          const prev = idx > 0 ? meta.slice[idx - 1].close : d.open;
+          const pct = prev ? ((d.close - prev) / prev) * 100 : 0;
+          $("chartHoverReadout").innerHTML = `${d.date} · 종가 ${fmtPrice(d.close)} (${underlinePctOnly((pct >= 0 ? "+" : "") + pct.toFixed(2) + "%")}) · RSI ${(d.rsi ?? 50).toFixed(1)}`;
+        };
+        cv.addEventListener("touchstart", e => {
+          if (e.touches.length === 2) {
+            pinch0 = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            t0 = null;
+          } else if (e.touches.length === 1) {
+            t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, view: state.viewStart ?? 0, moved: false };
+            readoutAt(e.touches[0].clientX);
+          }
+        }, { passive: true });
+        cv.addEventListener("touchmove", e => {
+          if (e.touches.length === 2 && pinch0) {
+            const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            const ratio = pinch0 / Math.max(1, dist);
+            if (ratio < 0.85 || ratio > 1.18) { adjustZoom(ratio < 1 ? 0.8 : 1.25); pinch0 = dist; }
+            return;
+          }
+          if (!t0 || e.touches.length !== 1 || state.srDrawMode) return;
+          const meta = cv._meta; if (!meta) return;
+          const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+          if (!t0.moved && Math.abs(dx) < 8) return;
+          if (!t0.moved && Math.abs(dy) > Math.abs(dx)) return;
+          t0.moved = true;
+          const total = state.series.length;
+          const win = (state.viewEnd ?? total) - (state.viewStart ?? 0);
+          const shift = -Math.round((dx / Math.max(1, meta.pW)) * win);
+          const ns = Math.max(0, Math.min(total - win, t0.view + shift));
+          state.viewStart = ns; state.viewEnd = ns + win;
+          drawMainChart(); drawSubChart();
+          readoutAt(e.touches[0].clientX);
+        }, { passive: true });
+        cv.addEventListener("touchend", () => { t0 = null; pinch0 = 0; }, { passive: true });
+        if ("ontouchstart" in window) {
+          $("chartHoverReadout").textContent = "차트를 터치하면 가격이 표시돼요 (좌우로 밀면 이동, 두 손가락으로 확대/축소)";
+        }
+      })();
+
 
       ["resAvg", "resQty", "resTargetPct", "resAddPrice", "resAddQty", "resExitPrice", "resFirstRebound"]
         .forEach(id => $(id).addEventListener("input", renderRescueAnalysis));
